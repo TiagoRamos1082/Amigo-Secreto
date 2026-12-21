@@ -16,7 +16,7 @@
 
 ## Informações para a publicação
 
-- Endereço do repositório GitHub do projeto, caso já exista. O Git local ainda não tem remoto configurado.
+- Repositório GitHub confirmado — [TiagoRamos1082/Amigo-Secreto](https://github.com/TiagoRamos1082/Amigo-Secreto). O remoto local foi registrado como `origin`. O código ainda não foi enviado.
 - Projeto de hospedagem na Vercel a utilizar, ou indicação de que será um projeto novo.
 - Projeto Supabase destinado à produção.
 - Domínio próprio, se desejado.

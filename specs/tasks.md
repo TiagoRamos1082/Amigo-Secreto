@@ -8,7 +8,7 @@ As tarefas estão organizadas em fases. Cada item deve ser concluído e validado
 
 ## Fase 1 — Inicialização do projeto
 
-- [ ] T001 Criar repositório GitHub para o projeto.
+- [x] T001 Criar repositório GitHub para o projeto.
 - [x] T002 Criar aplicação Next.js com App Router e TypeScript.
 - [x] T003 Configurar Tailwind CSS.
 - [x] T004 Configurar lint, formatação e scripts de desenvolvimento.
