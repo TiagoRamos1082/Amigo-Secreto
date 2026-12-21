@@ -6,6 +6,7 @@ import { getDraw } from "@/features/draws/data/draws";
 import {
   renameDraw,
   addParticipant,
+  editParticipant,
   removeParticipant,
   addRestriction,
   removeRestriction,
@@ -105,16 +106,39 @@ export default async function DrawPage({
             {participants.map((person) => (
               <li key={person.id} className="py-3">
                 {editable ? (
-                  <form
-                    action={removeParticipant.bind(null, id)}
-                    className="flex flex-wrap items-center justify-between gap-2"
-                  >
-                    <input type="hidden" name="participant" value={person.id} />
-                    <span className="break-words font-semibold">{person.name}</span>
-                    <SubmitButton loadingText="Removendo..." className={secondary}>
-                      Remover
-                    </SubmitButton>
-                  </form>
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="break-words font-semibold">{person.name}</span>
+                      <form action={removeParticipant.bind(null, id)}>
+                        <input type="hidden" name="participant" value={person.id} />
+                        <SubmitButton loadingText="Removendo..." className={secondary}>
+                          Remover
+                        </SubmitButton>
+                      </form>
+                    </div>
+                    <details>
+                      <summary className="cursor-pointer text-sm font-semibold text-[#236a64] underline">
+                        Editar nome
+                      </summary>
+                      <form
+                        action={editParticipant.bind(null, id)}
+                        className="mt-2 flex flex-wrap gap-2"
+                      >
+                        <input type="hidden" name="participant" value={person.id} />
+                        <input
+                          aria-label="Nome do participante"
+                          name="name"
+                          defaultValue={person.name}
+                          required
+                          maxLength={120}
+                          className={input}
+                        />
+                        <SubmitButton loadingText="Salvando..." className={button}>
+                          Salvar nome
+                        </SubmitButton>
+                      </form>
+                    </details>
+                  </div>
                 ) : (
                   person.name
                 )}
