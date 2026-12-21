@@ -27,7 +27,6 @@ export default function ForgotPasswordPage() {
         >
           Enviar link de recuperação
         </button>
-        <p className="text-sm text-[#42605b]">Tela visual em preparação.</p>
       </div>
       <p className="mt-6 text-center text-sm">
         <Link href="/login" className="font-semibold text-[#236a64] underline">
