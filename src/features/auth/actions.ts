@@ -78,30 +78,51 @@ export async function requestPasswordReset(
   _prevState: AuthState,
   formData: FormData,
 ): Promise<AuthState> {
+  const startedAt = Date.now();
+
+  console.info("[AUTH_RECOVER] started");
+
   const supabase = await createClient();
 
   const email = String(formData.get("email") ?? "").trim();
 
   if (!email) {
+    console.info("[AUTH_RECOVER] rejected: missing_email");
     return { error: "Informe seu e-mail." };
   }
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
   if (!siteUrl) {
+    console.error("[AUTH_RECOVER] failed: missing_site_url");
     return { error: "Não foi possível iniciar a recuperação de senha." };
   }
 
   const redirectTo = new URL("/auth/confirm", siteUrl);
   redirectTo.searchParams.set("next", "/reset-password");
 
+  console.info("[AUTH_RECOVER] sending request");
+
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo: redirectTo.toString(),
   });
 
+  const duration = Date.now() - startedAt;
+
   if (error) {
+    console.error("[AUTH_RECOVER] supabase_error", {
+      name: error.name,
+      status: error.status,
+      code: error.code,
+      duration_ms: duration,
+    });
+
     return { error: "Não foi possível enviar o e-mail de recuperação." };
   }
+
+  console.info("[AUTH_RECOVER] success", {
+    duration_ms: duration,
+  });
 
   return {
     message: "Se o e-mail estiver cadastrado, você receberá um link de recuperação.",
