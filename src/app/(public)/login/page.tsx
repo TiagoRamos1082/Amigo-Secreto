@@ -20,6 +20,11 @@ async function LoginContent({ searchParams }: LoginPageProps) {
         </p>
       )}
       <LoginForm />
+      <p className="mt-4 text-center text-sm">
+        <Link href="/forgot-password" className="font-semibold text-[#236a64] underline">
+          Esqueci a senha
+        </Link>
+      </p>
       <p className="mt-6 text-center text-sm text-[#42605b]">
         Ainda não possui uma conta?{" "}
         <Link href="/cadastro" className="font-semibold text-[#236a64] underline">
