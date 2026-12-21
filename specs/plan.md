@@ -297,3 +297,9 @@ Variáveis esperadas:
 - Política de exclusão de sorteios concluídos.
 - Se links poderão ser regenerados (regenerar deve invalidar os anteriores).
 - Se será necessário registrar auditoria das alterações feitas antes do sorteio.
+
+## 12. Estado da implementação em 2026-12-21
+
+O painel em `/dashboard` e a edição em `/sorteios/[id]` utilizam os dados de sorteios, participantes e restrições do Supabase. A verificação das regras reutiliza o algoritmo existente sem concluir o sorteio.
+
+A conclusão persistida com distribuição de links, a consulta individual e a recuperação de senha permanecem pendentes. A validação do painel com o banco publicado depende de um ambiente Supabase com as migrações aplicadas.

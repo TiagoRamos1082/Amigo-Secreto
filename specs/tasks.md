@@ -1,8 +1,8 @@
 # Tarefas de Implementação — Sorteador de Amigo Secreto
 
 **Documentos relacionados:** `spec.md`, `plan.md`
-**Status:** Backlog inicial
-**Versão:** 1.0
+**Status:** Implementação parcial, com validação de produção pendente
+**Versão:** 1.1
 
 As tarefas estão organizadas em fases. Cada item deve ser concluído e validado antes de avançar para dependências relevantes. Não implementar funcionalidades fora do escopo sem atualizar primeiro a especificação.
 
@@ -12,7 +12,7 @@ As tarefas estão organizadas em fases. Cada item deve ser concluído e validado
 - [x] T002 Criar aplicação Next.js com App Router e TypeScript.
 - [x] T003 Configurar Tailwind CSS.
 - [x] T004 Configurar lint, formatação e scripts de desenvolvimento.
-- [ ] T005 Criar `.env.example` sem credenciais reais.
+- [x] T005 Criar `.env.example` sem credenciais reais.
 - [x] T006 Criar README inicial com objetivo, stack e instruções locais.
 - [x] T007 Criar projeto Supabase para desenvolvimento.
 - [x] T008 Configurar clientes Supabase para uso no servidor e no navegador, sem expor credenciais privilegiadas.
@@ -28,9 +28,9 @@ As tarefas estão organizadas em fases. Cada item deve ser concluído e validado
 - [x] T013 Ativar RLS nas tabelas.
 - [x] T014 Criar políticas para que usuários acessem somente seus próprios sorteios e dados relacionados.
 - [ ] T015 Configurar Supabase Auth.
-- [ ] T016 Implementar cadastro.
-- [ ] T017 Implementar login.
-- [ ] T018 Implementar logout.
+- [x] T016 Implementar cadastro.
+- [x] T017 Implementar login.
+- [x] T018 Implementar logout.
 - [ ] T019 Implementar proteção de páginas e operações autenticadas.
 - [ ] T020 Testar isolamento entre dois usuários.
 
@@ -40,33 +40,33 @@ As tarefas estão organizadas em fases. Cada item deve ser concluído e validado
 
 - [x] T021 Criar homepage pública responsiva.
 - [x] T022 Adicionar chamadas para cadastro, login e criação de sorteio.
-- [ ] T023 Criar layout da área autenticada.
-- [ ] T024 Criar painel com lista dos sorteios do usuário.
-- [ ] T025 Exibir estado do sorteio: em preparação ou concluído.
-- [ ] T026 Criar estado vazio quando o usuário ainda não possuir sorteios.
+- [x] T023 Criar layout da área autenticada.
+- [x] T024 Criar painel com lista dos sorteios do usuário.
+- [x] T025 Exibir estado do sorteio: em preparação ou concluído.
+- [x] T026 Criar estado vazio quando o usuário ainda não possuir sorteios.
 
 **Critério de conclusão:** visitante entende o propósito do sistema e usuário autenticado acessa seu painel.
 
 ## Fase 4 — Gerenciamento de sorteios e participantes
 
-- [ ] T027 Implementar criação de sorteio.
-- [ ] T028 Implementar validação do nome do sorteio.
-- [ ] T029 Implementar inclusão de participantes.
-- [ ] T030 Implementar edição de participantes.
-- [ ] T031 Implementar remoção de participantes.
-- [ ] T032 Permitir nomes repetidos, identificando participantes por UUID.
-- [ ] T033 Validar nome de participante não vazio.
-- [ ] T034 Validar limite máximo de 32 participantes.
-- [ ] T035 Bloquear alterações quando o sorteio estiver concluído.
+- [x] T027 Implementar criação de sorteio.
+- [x] T028 Implementar validação do nome do sorteio.
+- [x] T029 Implementar inclusão de participantes.
+- [x] T030 Implementar edição de participantes.
+- [x] T031 Implementar remoção de participantes.
+- [x] T032 Permitir nomes repetidos, identificando participantes por UUID.
+- [x] T033 Validar nome de participante não vazio.
+- [x] T034 Validar limite máximo de 32 participantes.
+- [x] T035 Bloquear alterações quando o sorteio estiver concluído.
 - [ ] T036 Criar testes dos casos de uso de gerenciamento.
 
 **Critério de conclusão:** o organizador administra participantes de seus próprios sorteios em preparação.
 
 ## Fase 5 — Restrições
 
-- [ ] T037 Implementar cadastro de restrição do tipo `forbidden`.
-- [ ] T038 Implementar cadastro de restrição do tipo `fixed`.
-- [ ] T039 Implementar edição e remoção de restrições enquanto o sorteio estiver em preparação.
+- [x] T037 Implementar cadastro de restrição do tipo `forbidden`.
+- [x] T038 Implementar cadastro de restrição do tipo `fixed`.
+- [ ] T039 Completar a edição de restrições. A remoção e a inclusão estão disponíveis.
 - [ ] T040 Impedir que um participante seja relacionado a si próprio.
 - [ ] T041 Validar que os participantes relacionados pertencem ao mesmo sorteio.
 - [ ] T042 Detectar conflitos diretos entre atribuições fixas.
@@ -161,3 +161,8 @@ Uma tarefa só deve ser marcada como concluída quando:
 3. Se uma tarefa revelar requisito ausente ou conflito, atualizar `spec.md` e/ou `plan.md` antes de implementar uma solução improvisada.
 4. Não adicionar funcionalidades que não estejam especificadas.
 5. Fazer commits pequenos, com mensagens que descrevam a mudança.
+
+## Recuperação de senha
+
+- [ ] T088 Disponibilizar solicitação de recuperação por e-mail e conclusão da troca de senha.
+- [ ] T089 Validar recuperação no ambiente publicado.

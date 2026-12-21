@@ -1,7 +1,7 @@
 # Especificação do Produto — Sorteador de Amigo Secreto
 
 **Status:** Draft
-**Versão:** 1.0
+**Versão:** 1.1
 **Abordagem:** Spec-Driven Development (SDD)
 
 ## 1. Visão geral
@@ -60,6 +60,9 @@ O sistema deve apresentar uma página inicial pública com uma explicação brev
 
 ### RF-02 — Cadastro e autenticação
 O sistema deve permitir cadastro, login e logout por meio do Supabase Auth. Somente usuários autenticados podem criar sorteios.
+
+### RF-02A — Recuperação de senha
+O login deve oferecer uma opção para solicitar recuperação por e-mail e concluir a troca de senha. O fluxo deve ser validado no ambiente publicado.
 
 ### RF-03 — Criar sorteio
 O organizador deve informar o nome do sorteio. O sorteio deve pertencer ao usuário autenticado que o criou.
@@ -167,6 +170,9 @@ A aplicação deve poder ser implantada na Vercel e utilizar Supabase como servi
 5. Se inválido, apresenta uma mensagem genérica.
 
 ## 9. Critérios de aceitação
+
+- [ ] Após entrar, o organizador acessa o painel existente.
+- [ ] O organizador pode solicitar recuperação de senha e concluir a troca.
 
 - [ ] Um visitante consegue acessar a homepage sem login.
 - [ ] Um visitante não autenticado não consegue criar sorteios.

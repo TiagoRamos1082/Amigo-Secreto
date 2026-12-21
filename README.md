@@ -13,7 +13,7 @@ npm run dev
 
 Abra [http://localhost:3000](http://localhost:3000). A página inicial fica em `src/app/(public)/page.tsx`.
 
-Para utilizar os recursos que dependem do Supabase, o ambiente local precisa estar configurado conforme o projeto de desenvolvimento. Os nomes das variáveis utilizadas estão documentados em `specs/plan.md`.
+Para utilizar os recursos do Supabase, copie `.env.example` para `.env.local` e preencha os valores públicos do projeto. Na Vercel, configure as mesmas variáveis em Environment Variables e faça um novo deploy.
 
 ## Comandos
 
@@ -56,7 +56,7 @@ A [prévia de preparação](http://localhost:3000/preview/sorteio) permite edita
 
 Abra [o espaço local](http://localhost:3000/preview/espaco-local) para criar e editar vários sorteios no mesmo navegador. Os rascunhos são salvos no armazenamento local do navegador e podem ser reabertos após recarregar. Cada sorteio tem um endereço de edição que funciona no navegador onde foi criado. A conclusão e os links continuam demonstrativos. Os dados não são sincronizados entre dispositivos e podem ser perdidos ao limpar os dados do navegador.
 
-A integração com contas, persistência de produção e distribuição de resultados reais permanece pendente.
+O painel em `/dashboard` permite criar e editar rascunhos no Supabase após login. A conclusão real, a distribuição de links individuais e a recuperação de senha permanecem pendentes. Valide as migrations no projeto Supabase antes de usar o painel publicado.
 
 ## Preparação para produção
 
