@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { changeDraft, type DrawDraft } from "../../src/features/draws/domain/draft";
 
-const initial: DrawDraft = { name: "Família", status: "draft", participants: [] };
+const initial: DrawDraft = { name: "Família", status: "draft", participants: [], restrictions: [] };
 
 test("adiciona nomes repetidos com identificadores diferentes sem alterar a entrada", () => {
   const first = changeDraft(initial, { type: "add", participant: { id: "1", name: " Ana " } });

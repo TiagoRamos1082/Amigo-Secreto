@@ -1,11 +1,13 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import RestrictionEditor from "./restriction-editor";
 import { changeDraft, type DraftChange, type DrawDraft } from "../domain/draft";
 
 const initialDraft: DrawDraft = {
   name: "Amigo secreto da família",
   status: "draft",
+  restrictions: [],
   participants: [
     { id: "1", name: "Ana" },
     { id: "2", name: "Bruno" },
@@ -104,6 +106,9 @@ export default function DraftEditor() {
         </ul>
         {draft.participants.length === 0 && <p className="mt-5 text-[#42605b]">Adicione o primeiro participante.</p>}
       </section>
+      <div className="lg:col-span-2">
+        <RestrictionEditor draft={draft} onChange={apply} />
+      </div>
       {notice && (
         <p role={notice.error ? "alert" : "status"} className={`rounded-xl px-4 py-3 lg:col-span-2 ${notice.error ? "bg-[#fce0d3] text-[#8d4235]" : "bg-[#d5e9dd] text-[#245b45]"}`}>
           {notice.text}
