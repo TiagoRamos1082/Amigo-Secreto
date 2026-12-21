@@ -1,69 +1,100 @@
-import Image from "next/image";
+import Link from "next/link";
+
+const steps = [
+  {
+    title: "Reúna a turma",
+    description: "Crie um sorteio e adicione os nomes dos participantes.",
+  },
+  {
+    title: "Combine as regras",
+    description: "Defina proibições ou pares fixos, se precisar.",
+  },
+  {
+    title: "Compartilhe os links",
+    description: "Faça o sorteio e envie a cada pessoa seu link individual.",
+  },
+];
+
+function GiftIllustration() {
+  return (
+    <svg
+      viewBox="0 0 420 340"
+      role="img"
+      aria-label="Ilustração de um presente com laço"
+      className="w-full max-w-md"
+    >
+      <circle cx="215" cy="166" r="130" fill="#F9B29F" />
+      <circle cx="215" cy="166" r="106" fill="#FBC7B8" />
+      <ellipse cx="216" cy="304" rx="140" ry="14" fill="#D87865" opacity=".35" />
+      <g transform="rotate(-8 211 194)">
+        <rect x="100" y="151" width="222" height="140" rx="12" fill="#236A64" />
+        <path d="M100 169h222v14H100z" fill="#19534F" />
+        <path d="M194 151h34v140h-34z" fill="#FFE0A5" />
+        <rect x="91" y="130" width="240" height="39" rx="9" fill="#36877D" />
+        <path d="M194 130h34v39h-34z" fill="#FFE0A5" />
+        <path d="M211 131c-29-4-61-13-57-32 4-20 40-11 57 32Z" fill="#F8CC80" />
+        <path d="M211 131c29-4 61-13 57-32-4-20-40-11-57 32Z" fill="#F8CC80" />
+        <circle cx="211" cy="129" r="12" fill="#FFE0A5" />
+      </g>
+      <g fill="#FFF1CC">
+        <path d="m65 91 4 13 13 4-13 4-4 13-4-13-13-4 13-4z" />
+        <path d="m346 57 3 10 10 3-10 3-3 10-3-10-10-3 10-3z" />
+        <circle cx="74" cy="224" r="4" />
+        <circle cx="355" cy="193" r="5" />
+      </g>
+      <path d="m115 48 7 9m214 195 9 5M43 168l10-3" stroke="#C85D4E" strokeWidth="5" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-[#fff8ed] text-[#183c38]">
+      <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
+        <Link href="/" className="flex items-center gap-2 text-xl font-bold tracking-tight">
+          <span aria-hidden="true" className="grid size-9 place-items-center rounded-xl bg-[#236a64] text-lg text-white">✦</span>
+          Amigo Secreto
+        </Link>
+        <nav aria-label="Navegação principal" className="flex items-center gap-3 sm:gap-5">
+          <Link href="/login" className="text-sm font-semibold hover:underline">Entrar</Link>
+          <Link href="/cadastro" className="rounded-full bg-[#236a64] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#19534f]">
+            Criar conta
+          </Link>
+        </nav>
+      </header>
+
+      <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 sm:px-8 sm:py-16 md:grid-cols-2">
+        <div>
+          <p className="mb-5 inline-block rounded-full bg-[#fce0d3] px-4 py-1.5 text-sm font-semibold text-[#8d4235]">
+            Sorteios em grupo
           </p>
+          <h1 className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">
+            Seu amigo secreto começa aqui.
+          </h1>
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#42605b]">
+            Organize os participantes, escolha as regras e faça o sorteio em poucos passos. Cada pessoa recebe seu próprio link para descobrir quem tirou.
+          </p>
+          <Link href="/cadastro" className="mt-8 inline-flex rounded-full bg-[#236a64] px-6 py-3.5 font-semibold text-white hover:bg-[#19534f]">
+            Começar um sorteio <span aria-hidden="true" className="ml-2">→</span>
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="flex justify-center rounded-[2rem] bg-[#f4a38e] px-4 py-5 sm:py-9">
+          <GiftIllustration />
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section aria-labelledby="como-funciona" className="mx-auto max-w-6xl px-5 pb-16 pt-4 sm:px-8">
+        <h2 id="como-funciona" className="mb-6 text-2xl font-bold tracking-tight sm:text-3xl">Como funciona</h2>
+        <ol className="grid gap-4 md:grid-cols-3">
+          {steps.map((step, index) => (
+            <li key={step.title} className="rounded-2xl border border-[#e6dacc] bg-white/60 p-6">
+              <span className="mb-4 inline-grid size-9 place-items-center rounded-full bg-[#fce0d3] font-bold text-[#8d4235]">{index + 1}</span>
+              <h3 className="text-lg font-bold">{step.title}</h3>
+              <p className="mt-2 leading-relaxed text-[#42605b]">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </main>
   );
 }

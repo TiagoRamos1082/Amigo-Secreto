@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Amigo Secreto
 
-## Getting Started
+Aplicação web para organizar sorteios de amigo secreto em grupo. O projeto usa Next.js com App Router, TypeScript, Tailwind CSS e Supabase.
 
-First, run the development server:
+## Desenvolvimento local
+
+Instale uma versão do Node.js compatível com o Next.js definido no projeto e o npm. Na raiz do repositório, execute
+
+```bash
+npm ci
+npm run dev
+```
+
+Abra [http://localhost:3000](http://localhost:3000). A página inicial fica em `src/app/(public)/page.tsx`.
+
+Para utilizar os recursos que dependem do Supabase, o ambiente local precisa estar configurado conforme o projeto de desenvolvimento. Os nomes das variáveis utilizadas estão documentados em `specs/plan.md`.
+
+## Comandos
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+O comando `start` utiliza a compilação de produção gerada por `build`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Organização
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app` contém as páginas e layouts.
+- `src/features` agrupa funcionalidades da aplicação.
+- `src/lib` contém integrações compartilhadas.
+- `supabase/migrations` contém as migrações do banco.
+- `specs` reúne a especificação, o plano e o backlog.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Consulte [a especificação](specs/spec.md), [o plano](specs/plan.md) e [as tarefas](specs/tasks.md) para acompanhar o desenvolvimento.

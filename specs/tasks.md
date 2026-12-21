@@ -9,24 +9,24 @@ As tarefas estão organizadas em fases. Cada item deve ser concluído e validado
 ## Fase 1 — Inicialização do projeto
 
 - [ ] T001 Criar repositório GitHub para o projeto.
-- [ ] T002 Criar aplicação Next.js com App Router e TypeScript.
-- [ ] T003 Configurar Tailwind CSS.
+- [x] T002 Criar aplicação Next.js com App Router e TypeScript.
+- [x] T003 Configurar Tailwind CSS.
 - [ ] T004 Configurar lint, formatação e scripts de desenvolvimento.
 - [ ] T005 Criar `.env.example` sem credenciais reais.
-- [ ] T006 Criar README inicial com objetivo, stack e instruções locais.
-- [ ] T007 Criar projeto Supabase para desenvolvimento.
-- [ ] T008 Configurar clientes Supabase para uso no servidor e no navegador, sem expor credenciais privilegiadas.
+- [x] T006 Criar README inicial com objetivo, stack e instruções locais.
+- [x] T007 Criar projeto Supabase para desenvolvimento.
+- [x] T008 Configurar clientes Supabase para uso no servidor e no navegador, sem expor credenciais privilegiadas.
 
 **Critério de conclusão:** aplicação inicia localmente, configuração está documentada e nenhum segredo está versionado.
 
 ## Fase 2 — Banco de dados e autenticação
 
-- [ ] T009 Criar migration para `draws`.
-- [ ] T010 Criar migration para `participants`.
-- [ ] T011 Criar migration para `draw_restrictions`.
-- [ ] T012 Adicionar constraints, índices e chaves estrangeiras necessárias.
-- [ ] T013 Ativar RLS nas tabelas.
-- [ ] T014 Criar políticas para que usuários acessem somente seus próprios sorteios e dados relacionados.
+- [x] T009 Criar migration para `draws`.
+- [x] T010 Criar migration para `participants`.
+- [x] T011 Criar migration para `draw_restrictions`.
+- [x] T012 Adicionar constraints, índices e chaves estrangeiras necessárias.
+- [x] T013 Ativar RLS nas tabelas.
+- [x] T014 Criar políticas para que usuários acessem somente seus próprios sorteios e dados relacionados.
 - [ ] T015 Configurar Supabase Auth.
 - [ ] T016 Implementar cadastro.
 - [ ] T017 Implementar login.
@@ -38,8 +38,8 @@ As tarefas estão organizadas em fases. Cada item deve ser concluído e validado
 
 ## Fase 3 — Homepage e painel
 
-- [ ] T021 Criar homepage pública responsiva.
-- [ ] T022 Adicionar chamadas para cadastro, login e criação de sorteio.
+- [x] T021 Criar homepage pública responsiva.
+- [x] T022 Adicionar chamadas para cadastro, login e criação de sorteio.
 - [ ] T023 Criar layout da área autenticada.
 - [ ] T024 Criar painel com lista dos sorteios do usuário.
 - [ ] T025 Exibir estado do sorteio: em preparação ou concluído.
