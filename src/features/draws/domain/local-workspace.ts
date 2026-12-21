@@ -99,3 +99,7 @@ export function parseWorkspace(raw: string | null): LocalWorkspace | null {
     return null;
   }
 }
+
+export function localDrawHref(id: string): string {
+  return `/preview/espaco-local/editar?id=${encodeURIComponent(id)}`;
+}

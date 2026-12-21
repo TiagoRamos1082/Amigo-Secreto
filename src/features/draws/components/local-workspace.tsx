@@ -1,59 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useSyncExternalStore, type FormEvent } from "react";
-import DraftEditor from "./draft-editor";
+import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import {
-  createLocalDraw,
-  parseWorkspace,
-  updateLocalDraw,
-  type LocalWorkspace as Workspace,
-} from "../domain/local-workspace";
-
-const storageKey = "amigo-secreto:local-workspace:v1";
-const updateEvent = "amigo-secreto:workspace-updated";
-
-function subscribe(listener: () => void) {
-  window.addEventListener("storage", listener);
-  window.addEventListener(updateEvent, listener);
-  return () => {
-    window.removeEventListener("storage", listener);
-    window.removeEventListener(updateEvent, listener);
-  };
-}
-
-function readSnapshot(): string | null {
-  try {
-    return window.localStorage.getItem(storageKey);
-  } catch {
-    return null;
-  }
-}
-
-function serverSnapshot(): null {
-  return null;
-}
-
-function saveWorkspace(workspace: Workspace): boolean {
-  try {
-    window.localStorage.setItem(storageKey, JSON.stringify(workspace));
-    window.dispatchEvent(new Event(updateEvent));
-    return true;
-  } catch {
-    return false;
-  }
-}
+  readWorkspace,
+  saveWorkspace,
+  useLocalWorkspace,
+  useWorkspaceReady,
+} from "./use-local-workspace";
+import { createLocalDraw, localDrawHref } from "../domain/local-workspace";
 
 export default function LocalWorkspace() {
-  const raw = useSyncExternalStore(subscribe, readSnapshot, serverSnapshot);
-  const workspace = useMemo(() => parseWorkspace(raw), [raw]);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const workspace = useLocalWorkspace();
+  const ready = useWorkspaceReady();
+  const router = useRouter();
   const [name, setName] = useState("");
   const [notice, setNotice] = useState("");
 
   function createDraw(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const current = parseWorkspace(readSnapshot());
+    const current = readWorkspace();
     if (!current) {
       setNotice("Os dados locais não puderam ser lidos.");
       return;
@@ -70,40 +37,16 @@ export default function LocalWorkspace() {
     }
     setName("");
     setNotice("");
-    setSelectedId(id);
+    router.push(localDrawHref(id));
   }
+
+  if (!ready) return <p role="status">Carregando sorteios locais...</p>;
 
   if (!workspace) {
     return (
       <p role="alert" className="rounded-xl bg-[#fce0d3] p-4 text-[#8d4235]">
         Os dados locais não puderam ser lidos. Nenhuma alteração foi gravada.
       </p>
-    );
-  }
-
-  const selected = workspace.draws.find((draw) => draw.id === selectedId);
-
-  if (selected) {
-    return (
-      <>
-        <button
-          type="button"
-          className="mb-4 inline-flex min-h-11 items-center font-semibold text-[#236a64] hover:underline"
-          onClick={() => setSelectedId(null)}
-        >
-          ← Voltar aos sorteios
-        </button>
-        <DraftEditor
-          key={selected.id}
-          startingDraft={selected.draft}
-          onBack={() => setSelectedId(null)}
-          onDraftChange={(draft, previous) => {
-            const current = parseWorkspace(readSnapshot());
-            const next = current && updateLocalDraw(current, selected.id, draft, previous);
-            return !!next && saveWorkspace(next);
-          }}
-        />
-      </>
     );
   }
 
@@ -157,13 +100,12 @@ export default function LocalWorkspace() {
                 <p className="mt-2 text-sm text-[#42605b]">
                   {draw.draft.participants.length} participantes
                 </p>
-                <button
-                  type="button"
-                  className="mt-3 min-h-11 font-semibold text-[#236a64] hover:underline"
-                  onClick={() => setSelectedId(draw.id)}
+                <Link
+                  href={localDrawHref(draw.id)}
+                  className="mt-3 inline-flex min-h-11 items-center font-semibold text-[#236a64] hover:underline"
                 >
                   Abrir sorteio
-                </button>
+                </Link>
               </li>
             ))}
           </ul>

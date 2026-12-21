@@ -54,6 +54,6 @@ A [prévia de preparação](http://localhost:3000/preview/sorteio) permite edita
 
 ## Espaço local de demonstração
 
-Abra [o espaço local](http://localhost:3000/preview/espaco-local) para criar e editar vários sorteios no mesmo navegador. Os rascunhos são salvos no armazenamento local do navegador e podem ser reabertos após recarregar. A conclusão e os links continuam demonstrativos. Os dados não são sincronizados entre dispositivos e podem ser perdidos ao limpar os dados do navegador.
+Abra [o espaço local](http://localhost:3000/preview/espaco-local) para criar e editar vários sorteios no mesmo navegador. Os rascunhos são salvos no armazenamento local do navegador e podem ser reabertos após recarregar. Cada sorteio tem um endereço de edição que funciona no navegador onde foi criado. A conclusão e os links continuam demonstrativos. Os dados não são sincronizados entre dispositivos e podem ser perdidos ao limpar os dados do navegador.
 
 A integração com contas, persistência de produção e distribuição de resultados reais permanece pendente.

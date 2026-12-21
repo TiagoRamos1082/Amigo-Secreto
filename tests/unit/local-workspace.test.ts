@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   createLocalDraw,
   emptyWorkspace,
+  localDrawHref,
   parseWorkspace,
   updateLocalDraw,
 } from "../../src/features/draws/domain/local-workspace";
@@ -46,4 +47,8 @@ test("evita sobrescrever alterações locais mais recentes", () => {
     updateLocalDraw(updated, "draw-1", { ...original, name: "Nome antigo" }, original),
     null,
   );
+});
+
+test("gera endereço de edição com identificador codificado", () => {
+  assert.equal(localDrawHref("abc & def"), "/preview/espaco-local/editar?id=abc%20%26%20def");
 });
