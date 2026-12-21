@@ -5,7 +5,6 @@ import { getDraw } from "@/features/draws/data/draws";
 import {
   renameDraw,
   addParticipant,
-  editParticipant,
   removeParticipant,
   addRestriction,
   removeRestriction,
@@ -22,10 +21,10 @@ export default async function DrawPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ erro?: string; aviso?: string }>;
+  searchParams: Promise<{ erro?: string; aviso?: string; verificacao?: string }>;
 }) {
   const { id } = await params;
-  const { erro, aviso } = await searchParams;
+  const { erro, aviso, verificacao } = await searchParams;
   const { client, draw } = await getDraw(id);
   if (!draw) notFound();
   const [people, rules] = await Promise.all([
@@ -65,14 +64,9 @@ export default async function DrawPage({
             {erro}
           </p>
         )}
-        {aviso && (
-          <p role="status" className="text-[#236a64]">
-            {aviso}
-          </p>
-        )}
         {editable && (
           <section className={card}>
-            <h2 className="text-xl font-bold">Nome do sorteio</h2>
+            <h2 className="text-xl font-bold">Alterar nome</h2>
             <form action={renameDraw.bind(null, id)} className="mt-3 flex flex-wrap gap-2">
               <input
                 aria-label="Nome do sorteio"
@@ -110,25 +104,13 @@ export default async function DrawPage({
             {participants.map((person) => (
               <li key={person.id} className="py-3">
                 {editable ? (
-                  <form action={editParticipant.bind(null, id)} className="flex flex-wrap gap-2">
+                  <form
+                    action={removeParticipant.bind(null, id)}
+                    className="flex flex-wrap items-center justify-between gap-2"
+                  >
                     <input type="hidden" name="participant" value={person.id} />
-                    <input
-                      aria-label={`Nome de ${person.name}`}
-                      name="name"
-                      defaultValue={person.name}
-                      required
-                      maxLength={120}
-                      className={input}
-                    />
-                    <SubmitButton className={secondary} loadingText="Salvando...">
-                      Salvar
-                    </SubmitButton>
-                    <SubmitButton
-                      loadingText="Removendo..."
-                      formAction={removeParticipant.bind(null, id)}
-                      formNoValidate
-                      className={secondary}
-                    >
+                    <span className="break-words font-semibold">{person.name}</span>
+                    <SubmitButton loadingText="Removendo..." className={secondary}>
                       Remover
                     </SubmitButton>
                   </form>
@@ -142,27 +124,33 @@ export default async function DrawPage({
         <section className={card}>
           <h2 className="text-xl font-bold">Restrições</h2>
           {editable && participants.length >= 2 && (
-            <form action={addRestriction.bind(null, id)} className="mt-3 flex flex-wrap gap-2">
-              <select aria-label="Participante" name="participant" required className={input}>
-                <option value="">Participante</option>
-                {participants.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-              </select>
-              <select aria-label="Regra" name="type" className={input}>
-                <option value="forbidden">Não pode tirar</option>
-                <option value="fixed">Deve tirar</option>
-              </select>
-              <select aria-label="Destinatário" name="target" required className={input}>
-                <option value="">Destinatário</option>
-                {participants.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-              </select>
+            <form action={addRestriction.bind(null, id)} className="mt-3 space-y-3">
+              <div className="flex flex-wrap gap-2">
+                <select aria-label="Participante" name="participant" required className={input}>
+                  <option value="">Participante</option>
+                  {participants.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
+                    </option>
+                  ))}
+                </select>
+                <select aria-label="Regra" name="type" className={input}>
+                  <option value="forbidden">Não pode tirar</option>
+                  <option value="fixed">Deve tirar</option>
+                </select>
+                <select aria-label="Destinatário" name="target" required className={input}>
+                  <option value="">Destinatário</option>
+                  {participants.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <label className="flex min-h-11 items-center gap-3 rounded-xl bg-[#fff8ed] px-3 py-2 text-sm font-semibold">
+                <input type="checkbox" name="reciprocal" className="size-5 accent-[#236a64]" />
+                Aplicar para ambas as partes?
+              </label>
               <SubmitButton className={button} loadingText="Adicionando...">
                 Adicionar regra
               </SubmitButton>
@@ -190,11 +178,25 @@ export default async function DrawPage({
           </ul>
         </section>
         {editable && (
-          <form action={checkDraw.bind(null, id)}>
-            <SubmitButton className={button} loadingText="Verificando...">
-              Verificar regras
-            </SubmitButton>
-          </form>
+          <section id="verificacao" className={card}>
+            <h2 className="text-xl font-bold">Verificar sorteio</h2>
+            <p className="mt-2 text-sm text-[#42605b]">
+              Confira se existe uma distribuição válida para os participantes e as regras.
+            </p>
+            <form action={checkDraw.bind(null, id)} className="mt-4">
+              <SubmitButton className={button} loadingText="Verificando...">
+                Verificar regras
+              </SubmitButton>
+            </form>
+            {aviso && verificacao && (
+              <p
+                role="status"
+                className={`mt-4 rounded-xl p-4 text-sm ${verificacao === "ready" ? "bg-[#d5e9dd] text-[#245b45]" : "bg-[#fce0d3] text-[#8d4235]"}`}
+              >
+                {aviso}
+              </p>
+            )}
+          </section>
         )}
         <p className="text-sm text-[#42605b]">
           A conclusão e a distribuição de links individuais ainda estão pendentes nesta versão.

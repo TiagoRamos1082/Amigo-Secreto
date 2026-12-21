@@ -26,12 +26,6 @@ export function changeDraft(draft: DrawDraft, change: DraftChange): DraftResult 
   }
 
   if (change.type === "saveReciprocalRestriction") {
-    if (change.restriction.type !== "forbidden") {
-      return {
-        ok: false,
-        message: "A opção de sentido inverso está disponível apenas para proibições.",
-      };
-    }
     const first = changeDraft(
       draft,
       change.index === undefined
@@ -40,7 +34,7 @@ export function changeDraft(draft: DrawDraft, change: DraftChange): DraftResult 
     );
     if (!first.ok) return first;
     const inverse: LotteryRestriction = {
-      type: "forbidden",
+      type: change.restriction.type,
       participantId: change.restriction.targetId,
       targetId: change.restriction.participantId,
     };

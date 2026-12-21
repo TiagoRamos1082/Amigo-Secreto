@@ -35,8 +35,6 @@ export default function DraftEditor({
   const [draft, setDraft] = useState<DrawDraft>(startingDraft);
   const [drawName, setDrawName] = useState(startingDraft.name);
   const [newName, setNewName] = useState("");
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [editName, setEditName] = useState("");
   const [notice, setNotice] = useState<{ text: string; error: boolean } | null>(null);
   const [check, setCheck] = useState<DraftCheck | null>(null);
 
@@ -97,8 +95,6 @@ export default function DraftEditor({
     setDraft(initialDraft);
     setDrawName(initialDraft.name);
     setNewName("");
-    setEditingId(null);
-    setEditName("");
     setNotice(null);
     setCheck(null);
   }
@@ -138,7 +134,7 @@ export default function DraftEditor({
           }}
         >
           <label htmlFor="draw-name" className="block text-sm font-semibold">
-            Nome do sorteio
+            Alterar nome
           </label>
           <input
             id="draw-name"
@@ -183,68 +179,20 @@ export default function DraftEditor({
         <ul className="mt-5 divide-y divide-[#e6dacc]" aria-label="Participantes">
           {draft.participants.map((participant) => (
             <li key={participant.id} className="py-3">
-              {editingId === participant.id ? (
-                <form
-                  className="flex flex-col gap-2 sm:flex-row sm:items-center"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    if (
-                      apply(
-                        { type: "edit", id: participant.id, name: editName },
-                        "Participante atualizado.",
-                      )
-                    )
-                      setEditingId(null);
-                  }}
-                >
-                  <input
-                    aria-label="Editar nome do participante"
-                    className={fieldClass}
-                    value={editName}
-                    onChange={(event) => setEditName(event.target.value)}
-                  />
-                  <button className={primaryClass} type="submit">
-                    Salvar
-                  </button>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="min-w-0 break-words font-semibold">{participant.name}</span>
+                <div className="flex gap-2">
                   <button
-                    className="min-h-11 px-3 text-sm font-semibold text-[#42605b]"
+                    className="min-h-11 px-3 text-sm font-semibold text-[#9d4035] hover:underline"
                     type="button"
-                    onClick={() => setEditingId(null)}
+                    onClick={() => {
+                      apply({ type: "remove", id: participant.id }, "Participante removido.");
+                    }}
                   >
-                    Cancelar
+                    Remover
                   </button>
-                </form>
-              ) : (
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="min-w-0 break-words font-semibold">{participant.name}</span>
-                  <div className="flex gap-2">
-                    <button
-                      className="min-h-11 px-3 text-sm font-semibold text-[#236a64] hover:underline"
-                      type="button"
-                      onClick={() => {
-                        setEditingId(participant.id);
-                        setEditName(participant.name);
-                        setNotice(null);
-                      }}
-                    >
-                      Editar
-                    </button>
-                    <button
-                      className="min-h-11 px-3 text-sm font-semibold text-[#9d4035] hover:underline"
-                      type="button"
-                      onClick={() => {
-                        if (
-                          apply({ type: "remove", id: participant.id }, "Participante removido.") &&
-                          editingId === participant.id
-                        )
-                          setEditingId(null);
-                      }}
-                    >
-                      Remover
-                    </button>
-                  </div>
                 </div>
-              )}
+              </div>
             </li>
           ))}
         </ul>

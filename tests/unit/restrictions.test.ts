@@ -110,3 +110,14 @@ test("permite aplicar o sentido inverso ao editar uma proibição", () => {
       { participantId: "b", targetId: "a", type: "forbidden" },
     ]);
 });
+
+test("permite fixar o par nos dois sentidos", () => {
+  const rule: LotteryRestriction = { participantId: "a", targetId: "b", type: "fixed" };
+  const result = changeDraft(draft, { type: "saveReciprocalRestriction", restriction: rule });
+  assert.equal(result.ok, true);
+  if (result.ok)
+    assert.deepEqual(result.draft.restrictions, [
+      rule,
+      { participantId: "b", targetId: "a", type: "fixed" },
+    ]);
+});

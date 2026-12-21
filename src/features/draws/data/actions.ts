@@ -110,12 +110,31 @@ export async function addRestriction(id: string, form: FormData) {
   if (!participant || !target || participant === target || !["fixed", "forbidden"].includes(type)) {
     drawError(id, "Escolha dois participantes diferentes e uma regra.");
   }
-  const { error } = await client.from("draw_restrictions").insert({
+  const rule = {
     draw_id: id,
     participant_id: participant,
     target_participant_id: target,
     type,
-  });
+  };
+  const rows = [rule];
+  if (form.get("reciprocal") === "on") {
+    const { data: existing, error: readError } = await client
+      .from("draw_restrictions")
+      .select("participant_id, target_participant_id, type")
+      .eq("draw_id", id);
+    if (readError) drawError(id, "Não foi possível consultar as regras.");
+    if (
+      !existing?.some(
+        (item) =>
+          item.participant_id === target &&
+          item.target_participant_id === participant &&
+          item.type === type,
+      )
+    ) {
+      rows.push({ ...rule, participant_id: target, target_participant_id: participant });
+    }
+  }
+  const { error } = await client.from("draw_restrictions").insert(rows);
   if (error) drawError(id, "Não foi possível adicionar a regra. Confira possíveis conflitos.");
   refresh(id);
 }
@@ -152,12 +171,15 @@ export async function checkDraw(id: string) {
       type: rule.type as "fixed" | "forbidden",
     })),
   });
-  if (result.status === "invalid") drawError(id, result.message);
-  if (result.status === "unsatisfiable")
-    drawError(id, "Não existe distribuição válida para estas regras.");
-  if (result.status === "search_limit")
-    drawError(id, "O limite de busca foi atingido. Revise as regras.");
+  const message =
+    result.status === "invalid"
+      ? result.message
+      : result.status === "unsatisfiable"
+        ? "Não existe distribuição válida para estas regras."
+        : result.status === "search_limit"
+          ? "O limite de busca foi atingido. Revise as regras."
+          : "Tudo certo! Existe uma distribuição válida para estas regras.";
   redirect(
-    `/sorteios/${id}?aviso=${encodeURIComponent("Existe uma distribuição válida para estas regras.")}`,
+    `/sorteios/${id}?verificacao=${result.status}&aviso=${encodeURIComponent(message)}#verificacao`,
   );
 }
