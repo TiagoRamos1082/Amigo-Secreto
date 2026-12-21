@@ -20,6 +20,8 @@ Para utilizar os recursos que dependem do Supabase, o ambiente local precisa est
 ```bash
 npm run dev
 npm run lint
+npm run typecheck
+npm test
 npm run build
 npm run start
 ```
@@ -35,3 +37,7 @@ O comando `start` utiliza a compilação de produção gerada por `build`.
 - `specs` reúne a especificação, o plano e o backlog.
 
 Consulte [a especificação](specs/spec.md), [o plano](specs/plan.md) e [as tarefas](specs/tasks.md) para acompanhar o desenvolvimento.
+
+## Algoritmo de sorteio
+
+A função em `src/features/lottery/assign.ts` recebe identificadores e restrições e busca uma atribuição completa. A ordem dos participantes determina o desempate da busca. A integração que executar o sorteio deverá fornecer uma ordem aleatória. O retorno distingue entrada inválida, ausência de solução e limite de busca.

@@ -76,16 +76,16 @@ As tarefas estão organizadas em fases. Cada item deve ser concluído e validado
 
 ## Fase 6 — Algoritmo de sorteio
 
-- [ ] T044 Implementar função pura que recebe participantes e restrições.
-- [ ] T045 Construir lista de destinos permitidos por participante.
-- [ ] T046 Implementar busca com backtracking e heurística de menor número de opções.
-- [ ] T047 Garantir que ninguém tire a si próprio.
-- [ ] T048 Garantir que cada participante tenha exatamente um destinatário.
-- [ ] T049 Garantir que cada participante seja destinatário exatamente uma vez.
-- [ ] T050 Respeitar proibições e atribuições fixas.
-- [ ] T051 Tratar cenários sem solução.
-- [ ] T052 Adicionar poda e proteção contra busca excessivamente longa.
-- [ ] T053 Criar testes unitários abrangentes para o algoritmo.
+- [x] T044 Implementar função pura que recebe participantes e restrições.
+- [x] T045 Construir lista de destinos permitidos por participante.
+- [x] T046 Implementar busca com backtracking e heurística de menor número de opções.
+- [x] T047 Garantir que ninguém tire a si próprio.
+- [x] T048 Garantir que cada participante tenha exatamente um destinatário.
+- [x] T049 Garantir que cada participante seja destinatário exatamente uma vez.
+- [x] T050 Respeitar proibições e atribuições fixas.
+- [x] T051 Tratar cenários sem solução.
+- [x] T052 Adicionar poda e proteção contra busca excessivamente longa.
+- [x] T053 Criar testes unitários abrangentes para o algoritmo.
 
 **Critério de conclusão:** algoritmo retorna uma atribuição completa válida ou informa que não encontrou solução; nunca retorna resultado parcial.
 
