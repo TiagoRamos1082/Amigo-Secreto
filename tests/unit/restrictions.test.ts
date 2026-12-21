@@ -48,3 +48,53 @@ test("remove regras relacionadas ao participante removido", () => {
   assert.equal(result.ok, true);
   if (result.ok) assert.deepEqual(result.draft.restrictions, [current.restrictions[1]]);
 });
+
+test("aplica a proibição nos dois sentidos", () => {
+  const rule: LotteryRestriction = { participantId: "a", targetId: "b", type: "forbidden" };
+  const result = changeDraft(draft, { type: "saveReciprocalRestriction", restriction: rule });
+  assert.equal(result.ok, true);
+  if (result.ok) assert.deepEqual(result.draft.restrictions, [
+    rule,
+    { participantId: "b", targetId: "a", type: "forbidden" },
+  ]);
+});
+
+test("preserva a regra inversa existente sem duplicá-la", () => {
+  const current: DrawDraft = { ...draft, restrictions: [
+    { participantId: "b", targetId: "a", type: "forbidden" },
+  ] };
+  const result = changeDraft(current, {
+    type: "saveReciprocalRestriction",
+    restriction: { participantId: "a", targetId: "b", type: "forbidden" },
+  });
+  assert.equal(result.ok, true);
+  if (result.ok) assert.equal(result.draft.restrictions.length, 2);
+});
+
+test("não altera o sorteio se a proibição inversa conflitar", () => {
+  const current: DrawDraft = { ...draft, restrictions: [
+    { participantId: "b", targetId: "a", type: "fixed" },
+  ] };
+  const result = changeDraft(current, {
+    type: "saveReciprocalRestriction",
+    restriction: { participantId: "a", targetId: "b", type: "forbidden" },
+  });
+  assert.equal(result.ok, false);
+  assert.equal(current.restrictions.length, 1);
+});
+
+test("permite aplicar o sentido inverso ao editar uma proibição", () => {
+  const current: DrawDraft = { ...draft, restrictions: [
+    { participantId: "a", targetId: "c", type: "forbidden" },
+  ] };
+  const result = changeDraft(current, {
+    type: "saveReciprocalRestriction",
+    index: 0,
+    restriction: { participantId: "a", targetId: "b", type: "forbidden" },
+  });
+  assert.equal(result.ok, true);
+  if (result.ok) assert.deepEqual(result.draft.restrictions, [
+    { participantId: "a", targetId: "b", type: "forbidden" },
+    { participantId: "b", targetId: "a", type: "forbidden" },
+  ]);
+});

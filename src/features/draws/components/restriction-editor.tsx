@@ -17,6 +17,7 @@ export default function RestrictionEditor({
   const [participantId, setParticipantId] = useState("");
   const [targetId, setTargetId] = useState("");
   const [type, setType] = useState<LotteryRestriction["type"]>("forbidden");
+  const [reciprocal, setReciprocal] = useState(false);
   const [editing, setEditing] = useState<LotteryRestriction | null>(null);
   const editingIndex = editing ? draft.restrictions.indexOf(editing) : -1;
 
@@ -24,16 +25,23 @@ export default function RestrictionEditor({
     setParticipantId("");
     setTargetId("");
     setType("forbidden");
+    setReciprocal(false);
     setEditing(null);
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const restriction = { participantId, targetId, type };
-    const change: DraftChange = editingIndex >= 0
-      ? { type: "editRestriction", index: editingIndex, restriction }
-      : { type: "addRestriction", restriction };
-    if (onChange(change, editingIndex >= 0 ? "Restrição atualizada." : "Restrição adicionada.")) reset();
+    const applyInverse = type === "forbidden" && reciprocal;
+    const change: DraftChange = applyInverse
+      ? { type: "saveReciprocalRestriction", restriction, index: editingIndex >= 0 ? editingIndex : undefined }
+      : editingIndex >= 0
+        ? { type: "editRestriction", index: editingIndex, restriction }
+        : { type: "addRestriction", restriction };
+    const message = applyInverse
+      ? "Proibição aplicada nos dois sentidos."
+      : editingIndex >= 0 ? "Restrição atualizada." : "Restrição adicionada.";
+    if (onChange(change, message)) reset();
   }
 
   function nameOf(id: string) {
@@ -56,7 +64,10 @@ export default function RestrictionEditor({
           </label>
           <label className="space-y-2 text-sm font-semibold">
             <span>Regra</span>
-            <select className={selectClass} value={type} onChange={(e) => setType(e.target.value as LotteryRestriction["type"])}>
+            <select className={selectClass} value={type} onChange={(e) => {
+              setType(e.target.value as LotteryRestriction["type"]);
+              setReciprocal(false);
+            }}>
               <option value="forbidden">Não pode tirar</option>
               <option value="fixed">Deve tirar</option>
             </select>
@@ -69,6 +80,20 @@ export default function RestrictionEditor({
             </select>
           </label>
         </div>
+        {type === "forbidden" && (
+          <label className="mt-4 flex min-h-11 cursor-pointer items-start gap-3 rounded-xl bg-[#fff8ed] px-3 py-3">
+            <input
+              type="checkbox"
+              checked={reciprocal}
+              onChange={(e) => setReciprocal(e.target.checked)}
+              className="mt-0.5 size-5 shrink-0 accent-[#236a64]"
+            />
+            <span>
+              <span className="block text-sm font-semibold">Aplicar também no sentido inverso</span>
+              <span className="mt-1 block text-sm text-[#42605b]">Os dois participantes ficam impedidos de tirar um ao outro.</span>
+            </span>
+          </label>
+        )}
         <div className="mt-4 flex flex-wrap gap-2">
           <button type="submit" className={buttonClass} disabled={draft.participants.length < 2}>
             {editingIndex >= 0 ? "Salvar restrição" : "Adicionar restrição"}
@@ -89,6 +114,7 @@ export default function RestrictionEditor({
                   setParticipantId(rule.participantId);
                   setTargetId(rule.targetId);
                   setType(rule.type);
+                  setReciprocal(false);
                 }}>Editar</button>
                 <button type="button" className="min-h-11 px-3 text-sm font-semibold text-[#9d4035] hover:underline" onClick={() => {
                   if (onChange({ type: "removeRestriction", index }, "Restrição removida.") && editing === rule) reset();

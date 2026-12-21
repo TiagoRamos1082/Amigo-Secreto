@@ -15,7 +15,8 @@ export type DraftChange =
   | { type: "remove"; id: string }
   | { type: "addRestriction"; restriction: LotteryRestriction }
   | { type: "editRestriction"; index: number; restriction: LotteryRestriction }
-  | { type: "removeRestriction"; index: number };
+  | { type: "removeRestriction"; index: number }
+  | { type: "saveReciprocalRestriction"; restriction: LotteryRestriction; index?: number };
 
 export type DraftResult =
   | { ok: true; draft: DrawDraft }
@@ -24,6 +25,25 @@ export type DraftResult =
 export function changeDraft(draft: DrawDraft, change: DraftChange): DraftResult {
   if (draft.status !== "draft") {
     return { ok: false, message: "Um sorteio concluído não pode ser alterado." };
+  }
+
+  if (change.type === "saveReciprocalRestriction") {
+    if (change.restriction.type !== "forbidden") {
+      return { ok: false, message: "A opção de sentido inverso está disponível apenas para proibições." };
+    }
+    const first = changeDraft(draft, change.index === undefined
+      ? { type: "addRestriction", restriction: change.restriction }
+      : { type: "editRestriction", index: change.index, restriction: change.restriction });
+    if (!first.ok) return first;
+    const inverse: LotteryRestriction = {
+      type: "forbidden",
+      participantId: change.restriction.targetId,
+      targetId: change.restriction.participantId,
+    };
+    if (first.draft.restrictions.some((r) =>
+      r.type === inverse.type && r.participantId === inverse.participantId && r.targetId === inverse.targetId
+    )) return first;
+    return changeDraft(first.draft, { type: "addRestriction", restriction: inverse });
   }
 
   if (change.type === "addRestriction" || change.type === "editRestriction" || change.type === "removeRestriction") {
