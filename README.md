@@ -45,3 +45,5 @@ A função em `src/features/lottery/assign.ts` recebe identificadores e restriç
 ## Prévia do painel
 
 Com o servidor local ativo, abra [a prévia do painel](http://localhost:3000/preview/painel). A página usa dados de exemplo e permite visualizar também o estado vazio. A integração com dados reais permanece pendente.
+
+A [prévia de preparação](http://localhost:3000/preview/sorteio) permite editar o nome e os participantes localmente. Os dados são reiniciados ao recarregar a página.
