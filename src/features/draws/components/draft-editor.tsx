@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import RestrictionEditor from "./restriction-editor";
+import { completePreview } from "../domain/complete-preview";
 import { checkDraft, type DraftCheck } from "../domain/check-draft";
 import { changeDraft, type DraftChange, type DrawDraft } from "../domain/draft";
 
@@ -47,6 +48,40 @@ export default function DraftEditor() {
       nextId.current++;
       setNewName("");
     }
+  }
+
+  function finishPreview() {
+    const result = completePreview(draft);
+    if (result.status === "completed") {
+      setDraft(result.draft);
+      setNotice(null);
+      setCheck(null);
+    } else if (result.status !== "already_completed") {
+      setCheck(result);
+    }
+  }
+
+  function restartPreview() {
+    setDraft(initialDraft);
+    setDrawName(initialDraft.name);
+    setNewName("");
+    setEditingId(null);
+    setEditName("");
+    setNotice(null);
+    setCheck(null);
+    nextId.current = 4;
+  }
+
+  if (draft.status === "completed") {
+    return (
+      <section className="rounded-3xl border border-[#e6dacc] bg-white/70 p-5 sm:p-6">
+        <p className="inline-flex rounded-full bg-[#d5e9dd] px-3 py-1 text-sm font-semibold text-[#245b45]">Concluído na prévia</p>
+        <h2 className="mt-4 break-words text-2xl font-bold">{draft.name}</h2>
+        <p className="mt-2 text-[#42605b]">{draft.participants.length} participantes · {draft.restrictions.length} restrições</p>
+        <p role="status" className="mt-4 text-[#245b45]">Simulação concluída. Nenhum resultado individual foi exibido ou salvo.</p>
+        <button type="button" className={`${primaryClass} mt-5`} onClick={restartPreview}>Reiniciar prévia</button>
+      </section>
+    );
   }
 
   return (
@@ -120,6 +155,11 @@ export default function DraftEditor() {
         <button type="button" className={`${primaryClass} mt-4`} onClick={() => setCheck(checkDraft(draft))}>
           Verificar regras
         </button>
+        {check?.status === "ready" && (
+          <button type="button" className={`${primaryClass} mt-4 ml-0 sm:ml-3`} onClick={finishPreview}>
+            Concluir simulação
+          </button>
+        )}
         {check && (
           <div role="status" className={`mt-4 rounded-xl p-4 text-sm ${check.status === "ready" ? "bg-[#d5e9dd] text-[#245b45]" : "bg-[#fce0d3] text-[#8d4235]"}`}>
             {check.status === "ready" && "Tudo certo! Existe uma distribuição válida para estas regras."}
