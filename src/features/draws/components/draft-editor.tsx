@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import RestrictionEditor from "./restriction-editor";
+import DemoLinkDistribution from "./demo-link-distribution";
 import { completePreview } from "../domain/complete-preview";
 import { checkDraft, type DraftCheck } from "../domain/check-draft";
 import { changeDraft, type DraftChange, type DrawDraft } from "../domain/draft";
@@ -78,7 +79,8 @@ export default function DraftEditor() {
         <p className="inline-flex rounded-full bg-[#d5e9dd] px-3 py-1 text-sm font-semibold text-[#245b45]">Concluído na prévia</p>
         <h2 className="mt-4 break-words text-2xl font-bold">{draft.name}</h2>
         <p className="mt-2 text-[#42605b]">{draft.participants.length} participantes · {draft.restrictions.length} restrições</p>
-        <p role="status" className="mt-4 text-[#245b45]">Simulação concluída. Nenhum resultado individual foi exibido ou salvo.</p>
+        <p role="status" className="mt-4 text-[#245b45]">Simulação concluída. Os links abaixo são demonstrativos.</p>
+        <DemoLinkDistribution participants={draft.participants} />
         <button type="button" className={`${primaryClass} mt-5`} onClick={restartPreview}>Reiniciar prévia</button>
       </section>
     );
