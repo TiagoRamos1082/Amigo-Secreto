@@ -40,7 +40,7 @@ Consulte [a especificação](specs/spec.md), [o plano](specs/plan.md) e [as tare
 
 ## Algoritmo de sorteio
 
-A função em `src/features/lottery/assign.ts` recebe identificadores e restrições e busca uma atribuição completa. A ordem dos participantes determina o desempate da busca. A integração que executar o sorteio deverá fornecer uma ordem aleatória. O retorno distingue entrada inválida, ausência de solução e limite de busca.
+A função em `src/features/lottery/assign.ts` recebe identificadores e restrições e busca uma atribuição completa. A ordem dos participantes determina o desempate da busca. A função `drawRandomLottery` embaralha a ordem da busca e é usada na conclusão simulada. A busca retorna a primeira solução válida, portanto as distribuições possíveis podem ter probabilidades diferentes. O retorno distingue entrada inválida, ausência de solução e limite de busca.
 
 ## Prévia do painel
 
