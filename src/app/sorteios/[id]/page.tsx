@@ -3,6 +3,9 @@ import SubmitButton from "@/components/submit-button";
 import RestrictionFields from "@/features/draws/components/restriction-fields";
 import { notFound } from "next/navigation";
 import { getDraw } from "@/features/draws/data/draws";
+import CompleteDrawForm from "@/features/draws/components/complete-draw-form";
+import LinkDistribution from "@/features/draws/components/link-distribution";
+import { getRecoverableDrawLinks } from "@/features/draws/data/recoverable-links";
 import {
   renameDraw,
   addParticipant,
@@ -47,6 +50,7 @@ export default async function DrawPage({
   }[];
   const names = new Map(participants.map((person) => [person.id, person.name]));
   const editable = draw.status === "draft";
+  const completedLinks = editable ? [] : await getRecoverableDrawLinks(id);
 
   return (
     <main className="flex-1 bg-[#fff8ed] text-[#183c38]">
@@ -198,9 +202,8 @@ export default async function DrawPage({
             )}
           </section>
         )}
-        <p className="text-sm text-[#42605b]">
-          A conclusão e a distribuição de links individuais ainda estão pendentes nesta versão.
-        </p>
+        {editable && participants.length >= 2 && <CompleteDrawForm drawId={id} />}
+        {!editable && <LinkDistribution links={completedLinks} />}
       </div>
     </main>
   );
