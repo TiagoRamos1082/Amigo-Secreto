@@ -10,7 +10,7 @@ export default function LoginForm() {
   return (
     <form action={formAction} className="space-y-5">
       <div>
-        <label htmlFor="email" className="mb-2 block text-sm text-gray-300">
+        <label htmlFor="email" className="mb-2 block text-sm font-semibold text-[#183c38]">
           E-mail
         </label>
         <input
@@ -19,12 +19,12 @@ export default function LoginForm() {
           type="email"
           required
           autoComplete="email"
-          className="w-full rounded-lg border border-gray-700 bg-gray-800 px-4 py-3 text-white outline-none focus:border-blue-500"
+          className="min-h-12 w-full rounded-xl border border-[#d9c9b8] bg-white px-4 py-3 text-[#183c38] outline-none focus:border-[#236a64] focus:ring-2 focus:ring-[#d5e9dd]"
         />
       </div>
 
       <div>
-        <label htmlFor="password" className="mb-2 block text-sm text-gray-300">
+        <label htmlFor="password" className="mb-2 block text-sm font-semibold text-[#183c38]">
           Senha
         </label>
         <input
@@ -33,15 +33,19 @@ export default function LoginForm() {
           type="password"
           required
           autoComplete="current-password"
-          className="w-full rounded-lg border border-gray-700 bg-gray-800 px-4 py-3 text-white outline-none focus:border-blue-500"
+          className="min-h-12 w-full rounded-xl border border-[#d9c9b8] bg-white px-4 py-3 text-[#183c38] outline-none focus:border-[#236a64] focus:ring-2 focus:ring-[#d5e9dd]"
         />
       </div>
 
-      {state.error && <p className="text-sm text-red-400">{state.error}</p>}
+      {state.error && (
+        <p role="alert" className="rounded-xl bg-[#fce0d3] p-3 text-sm text-[#8d4235]">
+          {state.error}
+        </p>
+      )}
 
       <SubmitButton
         loadingText="Entrando..."
-        className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-500"
+        className="min-h-12 w-full rounded-full bg-[#236a64] px-4 py-3 font-semibold text-white transition hover:bg-[#19534f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#236a64]"
       >
         Entrar
       </SubmitButton>

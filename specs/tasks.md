@@ -1,8 +1,10 @@
 # Tarefas de Implementação — Sorteador de Amigo Secreto
 
 **Documentos relacionados:** `spec.md`, `plan.md`
-**Status:** Implementação parcial, com validação de produção pendente
+**Status:** Histórico de implementação da v1
 **Versão:** 1.1
+
+Os itens preservam o histórico do backlog e suas marcações anteriores. A conclusão e a distribuição de links já têm implementação no código. Consulte [prontidão](release-readiness.md) para o estado atual e a validação pendente.
 
 As tarefas estão organizadas em fases. Cada item deve ser concluído e validado antes de avançar para dependências relevantes. Não implementar funcionalidades fora do escopo sem atualizar primeiro a especificação.
 

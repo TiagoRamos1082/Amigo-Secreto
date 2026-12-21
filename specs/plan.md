@@ -1,7 +1,7 @@
 # Plano Técnico — Sorteador de Amigo Secreto
 
 **Documento relacionado:** `spec.md`
-**Status:** Draft
+**Status:** Referência técnica da v1
 **Versão:** 1.0
 
 ## 1. Stack proposta
@@ -298,8 +298,8 @@ Variáveis esperadas:
 - Se links poderão ser regenerados (regenerar deve invalidar os anteriores).
 - Se será necessário registrar auditoria das alterações feitas antes do sorteio.
 
-## 12. Estado da implementação em 2026-12-21
+## 12. Estado da implementação
 
-O painel em `/dashboard` e a edição em `/sorteios/[id]` utilizam os dados de sorteios, participantes e restrições do Supabase. A verificação das regras reutiliza o algoritmo existente sem concluir o sorteio.
+O painel em `/dashboard` e a edição em `/sorteios/[id]` utilizam dados do Supabase. O fluxo inclui verificação das regras, conclusão, distribuição de links e consulta individual. A recuperação de senha permanece pendente.
 
-A conclusão persistida com distribuição de links, a consulta individual e a recuperação de senha permanecem pendentes. A validação do painel com o banco publicado depende de um ambiente Supabase com as migrações aplicadas.
+As seções anteriores registram o planejamento inicial. A organização efetiva está descrita no [README](../README.md). A validação no ambiente publicado está registrada em [prontidão](release-readiness.md).

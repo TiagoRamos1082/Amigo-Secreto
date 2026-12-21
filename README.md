@@ -1,63 +1,78 @@
 # Amigo Secreto
 
-Aplicação web para organizar sorteios de amigo secreto em grupo. O projeto usa Next.js com App Router, TypeScript, Tailwind CSS e Supabase.
+Aplicação web para organizar sorteios de amigo secreto. O organizador cria um sorteio, cadastra participantes, define restrições opcionais e distribui os links individuais após a conclusão.
 
-## Desenvolvimento local
+## Funcionalidades
 
-Instale uma versão do Node.js compatível com o Next.js definido no projeto e o npm. Na raiz do repositório, execute
+- Cadastro, login e saída com Supabase Auth.
+- Painel com sorteios em preparação e concluídos.
+- Edição de participantes e regras de proibição ou atribuição fixa.
+- Verificação das regras e execução do sorteio.
+- Cópia de links individuais ou de todos os links para distribuição manual.
+- Página individual de resultado e interface responsiva.
+
+Os sorteios aceitam de 2 a 32 participantes. Nomes repetidos são permitidos. Após a conclusão, o sorteio fica disponível para consulta e não pode ser editado pelo painel.
+
+## Requisitos
+
+- Node.js compatível com a versão instalada do Next.js 16.
+- npm.
+- Projeto Supabase para usar o painel com dados persistentes.
+
+## Executar localmente
+
+Na raiz do projeto, execute
 
 ```bash
 npm ci
+cp .env.example .env.local
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000). A página inicial fica em `src/app/(public)/page.tsx`.
+Preencha `.env.local` com os valores do seu projeto Supabase e a URL local. As variáveis esperadas são `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL` e `DRAW_TOKEN_ENCRYPTION_KEY`. Para desenvolvimento, a URL do site é `http://localhost:3000`.
 
-Para utilizar os recursos do Supabase, copie `.env.example` para `.env.local` e preencha os valores públicos do projeto. Na Vercel, configure as mesmas variáveis em Environment Variables e faça um novo deploy.
+Aplique as migrações de `supabase/migrations` em ordem no projeto Supabase escolhido antes de utilizar o painel. Configure também as URLs de autenticação no projeto. Abra [http://localhost:3000](http://localhost:3000).
+
+## Navegação
+
+| Caminho | Uso |
+| --- | --- |
+| `/` | Página inicial |
+| `/cadastro` e `/login` | Acesso do organizador |
+| `/dashboard` | Lista e criação de sorteios |
+| `/sorteios/[id]` | Preparação e distribuição |
+| `/s/[token]` | Resultado individual |
+| `/preview/espaco-local` | Demonstração com dados no navegador |
+| `/preview/painel` e `/preview/sorteio` | Prévia de interface |
+
+O espaço local é demonstrativo. Seus dados ficam no navegador e os links são simulados.
 
 ## Comandos
 
-```bash
-npm run dev
-npm run check
-npm run format
-npm run lint
-npm run typecheck
-npm test
-npm run build
-npm run start
-```
+| Comando | Finalidade |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run check` | Formatação, lint, TypeScript e testes unitários |
+| `npm test` | Testes unitários |
+| `npm run format` | Formatação dos arquivos de código |
+| `npm run build` | Compilação de produção |
+| `npm run start` | Executar a compilação de produção |
 
-O comando `check` verifica formatação, lint, TypeScript e testes. O comando `format` aplica a formatação do Prettier aos arquivos de código e configuração.
+## Estrutura
 
-O comando `start` utiliza a compilação de produção gerada por `build`.
+- `src/app` — páginas e layouts do App Router.
+- `src/features/auth` — fluxos de conta.
+- `src/features/draws` — interface, operações e regras de sorteios.
+- `src/features/lottery` — algoritmo de distribuição.
+- `src/lib/supabase` — integração com Supabase.
+- `supabase/migrations` — migrações do banco.
+- `tests/unit` — testes unitários.
+- `specs` — requisitos, plano e acompanhamento da versão.
 
-## Organização
+## Publicação
 
-- `src/app` contém as páginas e layouts.
-- `src/features` agrupa funcionalidades da aplicação.
-- `src/lib` contém integrações compartilhadas.
-- `supabase/migrations` contém as migrações do banco.
-- `specs` reúne a especificação, o plano e o backlog.
+O projeto pode ser hospedado na Vercel com um projeto Supabase. Configure as variáveis do ambiente, aplique as migrações e ajuste as URLs de autenticação para o domínio publicado. Execute `npm run check` e `npm run build` antes de publicar. Valide cadastro, login, criação, conclusão e consulta dos links no ambiente de destino.
 
-Consulte [a especificação](specs/spec.md), [o plano](specs/plan.md) e [as tarefas](specs/tasks.md) para acompanhar o desenvolvimento.
+A recuperação de senha ainda não está disponível na interface. O funcionamento ponta a ponta no ambiente de produção precisa ser confirmado.
 
-## Algoritmo de sorteio
-
-A função em `src/features/lottery/assign.ts` recebe identificadores e restrições e busca uma atribuição completa. A ordem dos participantes determina o desempate da busca. A função `drawRandomLottery` sorteia permutações dos destinos livres e aceita apenas as válidas. Com valores aleatórios independentes e uniformes, cada distribuição válida tem a mesma probabilidade. A conclusão simulada usa essa função. O limite padrão é de 10 mil tentativas de permutação, além do limite da busca de viabilidade. O retorno distingue entrada inválida, ausência de solução e limite de busca.
-
-## Prévia do painel
-
-Com o servidor local ativo, abra [a prévia do painel](http://localhost:3000/preview/painel). A página usa dados de exemplo e permite visualizar também o estado vazio. A integração com dados reais permanece pendente.
-
-A [prévia de preparação](http://localhost:3000/preview/sorteio) permite editar o nome e os participantes localmente. Os dados são reiniciados ao recarregar a página.
-
-## Espaço local de demonstração
-
-Abra [o espaço local](http://localhost:3000/preview/espaco-local) para criar e editar vários sorteios no mesmo navegador. Os rascunhos são salvos no armazenamento local do navegador e podem ser reabertos após recarregar. Cada sorteio tem um endereço de edição que funciona no navegador onde foi criado. A conclusão e os links continuam demonstrativos. Os dados não são sincronizados entre dispositivos e podem ser perdidos ao limpar os dados do navegador.
-
-O painel em `/dashboard` permite criar e editar rascunhos no Supabase após login. A conclusão real, a distribuição de links individuais e a recuperação de senha permanecem pendentes. Valide as migrations no projeto Supabase antes de usar o painel publicado.
-
-## Preparação para produção
-
-Consulte [a lista de prontidão](specs/release-readiness.md) para ver as entregas pendentes, as evidências disponíveis e as informações necessárias para publicação.
+Consulte a [prontidão para publicação](specs/release-readiness.md), a [especificação](specs/spec.md), o [plano](specs/plan.md) e as [tarefas](specs/tasks.md).

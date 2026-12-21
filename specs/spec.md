@@ -1,8 +1,10 @@
 # Especificação do Produto — Sorteador de Amigo Secreto
 
-**Status:** Draft
+**Status:** Referência de requisitos da v1
 **Versão:** 1.1
 **Abordagem:** Spec-Driven Development (SDD)
+
+Os critérios abaixo descrevem o produto esperado. A situação da implementação e da validação está em [prontidão](release-readiness.md).
 
 ## 1. Visão geral
 

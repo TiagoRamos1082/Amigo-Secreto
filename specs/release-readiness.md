@@ -1,37 +1,35 @@
-# Prontidão para produção
+# Prontidão para publicação
 
-**Revisão 2026-12-21**
+## Estado da versão v1
 
-O painel /dashboard e a edição de rascunhos foram implementados no código local. A recuperação de senha e a conclusão com links individuais permanecem pendentes. A integração com o banco de produção ainda precisa ser validada.
+O código contém o fluxo de criação, preparação, conclusão e distribuição de links. A recuperação de senha permanece pendente. A disponibilidade no ambiente publicado precisa ser confirmada com o projeto Supabase de destino.
 
-**Estado atual** — publicação parcial. A prévia usa dados locais. O painel real utiliza o Supabase para listar e editar rascunhos.
+| Área | Estado |
+| --- | --- |
+| Contas | Cadastro, login e saída implementados |
+| Painel | Criação e listagem de sorteios implementadas |
+| Preparação | Participantes e restrições editáveis em rascunhos |
+| Conclusão | Fluxo implementado |
+| Resultados | Links individuais e cópia no painel implementados |
+| Recuperação de senha | Pendente |
+| Validação em produção | Pendente de confirmação |
 
-## Entregas pendentes
+## Verificação local
 
-| Área | Estado | Critério de aceite |
-| --- | --- | --- |
-| Contas | Pendente | Cadastro, entrada e saída funcionam no ambiente de produção. |
-| Dados | Implementado localmente | Sorteios, participantes e regras permanecem disponíveis entre sessões e dispositivos. |
-| Painel | Parcial | A lista mostra os sorteios reais do organizador e seus estados. A versão atual usa dados locais ou exemplos. |
-| Conclusão | Pendente | Uma conclusão válida fica registrada integralmente. Falhas mantêm o sorteio em preparação. |
-| Resultados | Pendente | Cada participante recebe seu link real e vê apenas seu resultado. Os links atuais são demonstrativos. |
-| Validação | Pendente | Os fluxos completos passam em um ambiente de produção e em telas móveis e desktop. |
-| Publicação | Pendente | O projeto está publicado e o endereço final foi validado. |
+```bash
+npm ci
+npm run check
+npm run build
+```
 
-## Informações para a publicação
+O comando `check` inclui formatação, lint, TypeScript e testes unitários. A prévia em `/preview/espaco-local` usa dados do navegador e serve para demonstração.
 
-- Repositório GitHub confirmado — [TiagoRamos1082/Amigo-Secreto](https://github.com/TiagoRamos1082/Amigo-Secreto). O remoto local foi registrado como `origin`. O repositório foi publicado na Vercel. As alterações locais posteriores ainda precisam ser enviadas.
-- Projeto de hospedagem na Vercel a utilizar, ou indicação de que será um projeto novo.
-- Projeto Supabase destinado à produção.
-- Domínio próprio, se desejado.
+## Publicação
 
-Não envie senhas, chaves ou outros dados de acesso nesta conversa.
+1. Escolha o projeto Vercel e o projeto Supabase de destino.
+2. Configure as variáveis descritas no README e as URLs de autenticação.
+3. Aplique as migrações de `supabase/migrations` em ordem.
+4. Publique a aplicação e valide cadastro, login, criação, edição, conclusão e consulta de links no endereço final.
+5. Confira a navegação em telas móveis e desktop e registre o resultado da validação.
 
-## Evidências disponíveis
-
-- `npm run check` valida formatação, lint, TypeScript e testes unitários.
-- `npm run build` gera a compilação de produção.
-- A prévia local foi testada no navegador com criação, recuperação após recarga e conclusão simulada.
-- O espaço local usa o armazenamento do navegador. Seus dados não são sincronizados entre dispositivos.
-
-A publicação deve ser considerada concluída após a validação do fluxo real descrito na tabela.
+O repositório de origem é [Amigo-Secreto](https://github.com/TiagoRamos1082/Amigo-Secreto). A publicação de uma revisão anterior não confirma a disponibilidade da revisão local.
