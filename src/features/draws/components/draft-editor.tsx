@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import RestrictionEditor from "./restriction-editor";
+import { checkDraft, type DraftCheck } from "../domain/check-draft";
 import { changeDraft, type DraftChange, type DrawDraft } from "../domain/draft";
 
 const initialDraft: DrawDraft = {
@@ -25,6 +26,7 @@ export default function DraftEditor() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editName, setEditName] = useState("");
   const [notice, setNotice] = useState<{ text: string; error: boolean } | null>(null);
+  const [check, setCheck] = useState<DraftCheck | null>(null);
   const nextId = useRef(4);
 
   function apply(change: DraftChange, success: string) {
@@ -34,6 +36,7 @@ export default function DraftEditor() {
       return false;
     }
     setDraft(result.draft);
+    setCheck(null);
     setNotice({ text: success, error: false });
     return true;
   }
@@ -109,6 +112,23 @@ export default function DraftEditor() {
       <div className="lg:col-span-2">
         <RestrictionEditor draft={draft} onChange={apply} />
       </div>
+      <section className="rounded-3xl border border-[#e6dacc] bg-white/70 p-5 sm:p-6 lg:col-span-2">
+        <h2 className="text-xl font-bold">Verificar sorteio</h2>
+        <p className="mt-2 text-sm text-[#42605b]">
+          Confira se os participantes e as regras salvas permitem uma distribuição completa.
+        </p>
+        <button type="button" className={`${primaryClass} mt-4`} onClick={() => setCheck(checkDraft(draft))}>
+          Verificar regras
+        </button>
+        {check && (
+          <div role="status" className={`mt-4 rounded-xl p-4 text-sm ${check.status === "ready" ? "bg-[#d5e9dd] text-[#245b45]" : "bg-[#fce0d3] text-[#8d4235]"}`}>
+            {check.status === "ready" && "Tudo certo! Existe uma distribuição válida para estas regras."}
+            {check.status === "invalid" && check.message}
+            {check.status === "unsatisfiable" && "Estas regras não permitem uma distribuição completa. Revise as restrições."}
+            {check.status === "search_limit" && "A verificação atingiu o limite de busca. Tente simplificar as regras e verificar novamente."}
+          </div>
+        )}
+      </section>
       {notice && (
         <p role={notice.error ? "alert" : "status"} className={`rounded-xl px-4 py-3 lg:col-span-2 ${notice.error ? "bg-[#fce0d3] text-[#8d4235]" : "bg-[#d5e9dd] text-[#245b45]"}`}>
           {notice.text}
