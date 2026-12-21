@@ -1,7 +1,7 @@
 const credits = {
   name: "Tiago Ramos Dev",
-  github: "",
-  linkedin: "",
+  github: "https://github.com/TiagoRamos1082",
+  linkedin: "https://www.linkedin.com/in/tiago-ramos-",
 };
 
 export default function SiteFooter() {
