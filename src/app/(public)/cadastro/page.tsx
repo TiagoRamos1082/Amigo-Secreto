@@ -12,9 +12,7 @@ export default function CadastroPage() {
       <div className="w-full max-w-md rounded-xl border border-gray-800 bg-gray-900 p-8">
         <h1 className="mb-2 text-3xl font-bold text-white">Criar conta</h1>
 
-        <p className="mb-8 text-gray-400">
-          Crie sua conta para organizar seu amigo secreto.
-        </p>
+        <p className="mb-8 text-gray-400">Crie sua conta para organizar seu amigo secreto.</p>
 
         <form action={formAction} className="space-y-5">
           <div>
@@ -60,9 +58,7 @@ export default function CadastroPage() {
             />
           </div>
 
-          {state.error && (
-            <p className="text-sm text-red-400">{state.error}</p>
-          )}
+          {state.error && <p className="text-sm text-red-400">{state.error}</p>}
 
           <button
             type="submit"

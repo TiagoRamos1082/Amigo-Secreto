@@ -16,15 +16,24 @@ const examples: DrawSummary[] = [
 
 export default function PanelPreview() {
   return (
-    <>
-      <DrawPanel draws={examples} />
-      <div className="bg-[#fff8ed] px-4 pb-8 text-sm text-[#42605b] sm:px-8">
-        <div className="mx-auto max-w-6xl">
-          <p>Dados de exemplo para visualização.</p>
-          <Link href="/preview/sorteio" className="mr-5 inline-flex min-h-11 items-center font-semibold text-[#236a64] underline">Experimentar preparação</Link>
-          <Link href="/preview/painel/vazio" className="inline-flex min-h-11 items-center font-semibold text-[#236a64] underline">Ver estado vazio</Link>
+    <DrawPanel draws={examples}>
+      <div className="mt-6 text-sm text-[#42605b]">
+        <p>Dados de exemplo para visualização.</p>
+        <div className="flex flex-wrap gap-x-5">
+          <Link
+            href="/preview/sorteio"
+            className="inline-flex min-h-11 items-center font-semibold text-[#236a64] underline"
+          >
+            Experimentar preparação
+          </Link>
+          <Link
+            href="/preview/painel/vazio"
+            className="inline-flex min-h-11 items-center font-semibold text-[#236a64] underline"
+          >
+            Ver estado vazio
+          </Link>
         </div>
       </div>
-    </>
+    </DrawPanel>
   );
 }

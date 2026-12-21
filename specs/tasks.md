@@ -11,7 +11,7 @@ As tarefas estão organizadas em fases. Cada item deve ser concluído e validado
 - [ ] T001 Criar repositório GitHub para o projeto.
 - [x] T002 Criar aplicação Next.js com App Router e TypeScript.
 - [x] T003 Configurar Tailwind CSS.
-- [ ] T004 Configurar lint, formatação e scripts de desenvolvimento.
+- [x] T004 Configurar lint, formatação e scripts de desenvolvimento.
 - [ ] T005 Criar `.env.example` sem credenciais reais.
 - [x] T006 Criar README inicial com objetivo, stack e instruções locais.
 - [x] T007 Criar projeto Supabase para desenvolvimento.

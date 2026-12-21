@@ -18,9 +18,7 @@ export type DraftChange =
   | { type: "removeRestriction"; index: number }
   | { type: "saveReciprocalRestriction"; restriction: LotteryRestriction; index?: number };
 
-export type DraftResult =
-  | { ok: true; draft: DrawDraft }
-  | { ok: false; message: string };
+export type DraftResult = { ok: true; draft: DrawDraft } | { ok: false; message: string };
 
 export function changeDraft(draft: DrawDraft, change: DraftChange): DraftResult {
   if (draft.status !== "draft") {
@@ -29,50 +27,83 @@ export function changeDraft(draft: DrawDraft, change: DraftChange): DraftResult 
 
   if (change.type === "saveReciprocalRestriction") {
     if (change.restriction.type !== "forbidden") {
-      return { ok: false, message: "A opção de sentido inverso está disponível apenas para proibições." };
+      return {
+        ok: false,
+        message: "A opção de sentido inverso está disponível apenas para proibições.",
+      };
     }
-    const first = changeDraft(draft, change.index === undefined
-      ? { type: "addRestriction", restriction: change.restriction }
-      : { type: "editRestriction", index: change.index, restriction: change.restriction });
+    const first = changeDraft(
+      draft,
+      change.index === undefined
+        ? { type: "addRestriction", restriction: change.restriction }
+        : { type: "editRestriction", index: change.index, restriction: change.restriction },
+    );
     if (!first.ok) return first;
     const inverse: LotteryRestriction = {
       type: "forbidden",
       participantId: change.restriction.targetId,
       targetId: change.restriction.participantId,
     };
-    if (first.draft.restrictions.some((r) =>
-      r.type === inverse.type && r.participantId === inverse.participantId && r.targetId === inverse.targetId
-    )) return first;
+    if (
+      first.draft.restrictions.some(
+        (r) =>
+          r.type === inverse.type &&
+          r.participantId === inverse.participantId &&
+          r.targetId === inverse.targetId,
+      )
+    )
+      return first;
     return changeDraft(first.draft, { type: "addRestriction", restriction: inverse });
   }
 
-  if (change.type === "addRestriction" || change.type === "editRestriction" || change.type === "removeRestriction") {
-    if (change.type !== "addRestriction" && (!Number.isInteger(change.index) || !draft.restrictions[change.index])) {
+  if (
+    change.type === "addRestriction" ||
+    change.type === "editRestriction" ||
+    change.type === "removeRestriction"
+  ) {
+    if (
+      change.type !== "addRestriction" &&
+      (!Number.isInteger(change.index) || !draft.restrictions[change.index])
+    ) {
       return { ok: false, message: "Restrição não encontrada." };
     }
     if (change.type === "removeRestriction") {
-      return { ok: true, draft: { ...draft, restrictions: draft.restrictions.filter((_, i) => i !== change.index) } };
+      return {
+        ok: true,
+        draft: { ...draft, restrictions: draft.restrictions.filter((_, i) => i !== change.index) },
+      };
     }
     const rule = change.restriction;
     const participantIds = new Set(draft.participants.map((p) => p.id));
-    if (!participantIds.has(rule.participantId) || !participantIds.has(rule.targetId) || rule.participantId === rule.targetId) {
+    if (
+      !participantIds.has(rule.participantId) ||
+      !participantIds.has(rule.targetId) ||
+      rule.participantId === rule.targetId
+    ) {
       return { ok: false, message: "Escolha dois participantes diferentes do sorteio." };
     }
-    const others = draft.restrictions.filter((_, i) => change.type !== "editRestriction" || i !== change.index);
+    const others = draft.restrictions.filter(
+      (_, i) => change.type !== "editRestriction" || i !== change.index,
+    );
     for (const other of others) {
-      const samePair = other.participantId === rule.participantId && other.targetId === rule.targetId;
+      const samePair =
+        other.participantId === rule.participantId && other.targetId === rule.targetId;
       if (samePair && other.type === rule.type) {
         return { ok: false, message: "Esta restrição já existe." };
       }
-      if (samePair && other.type !== rule.type ||
-          other.type === "fixed" && rule.type === "fixed" &&
-          (other.participantId === rule.participantId || other.targetId === rule.targetId)) {
+      if (
+        (samePair && other.type !== rule.type) ||
+        (other.type === "fixed" &&
+          rule.type === "fixed" &&
+          (other.participantId === rule.participantId || other.targetId === rule.targetId))
+      ) {
         return { ok: false, message: "Esta restrição conflita com uma atribuição existente." };
       }
     }
-    const restrictions = change.type === "addRestriction"
-      ? [...draft.restrictions, rule]
-      : draft.restrictions.map((r, i) => i === change.index ? rule : r);
+    const restrictions =
+      change.type === "addRestriction"
+        ? [...draft.restrictions, rule]
+        : draft.restrictions.map((r, i) => (i === change.index ? rule : r));
     return { ok: true, draft: { ...draft, restrictions } };
   }
 
@@ -86,7 +117,10 @@ export function changeDraft(draft: DrawDraft, change: DraftChange): DraftResult 
   if (change.type === "add") {
     const name = change.participant.name.trim();
     if (!name) return { ok: false, message: "Informe o nome do participante." };
-    if (!change.participant.id.trim() || draft.participants.some((p) => p.id === change.participant.id)) {
+    if (
+      !change.participant.id.trim() ||
+      draft.participants.some((p) => p.id === change.participant.id)
+    ) {
       return { ok: false, message: "O identificador do participante deve ser único." };
     }
     if (draft.participants.length >= 32) {
@@ -108,7 +142,9 @@ export function changeDraft(draft: DrawDraft, change: DraftChange): DraftResult 
       draft: {
         ...draft,
         participants: draft.participants.filter((p) => p.id !== change.id),
-        restrictions: draft.restrictions.filter((r) => r.participantId !== change.id && r.targetId !== change.id),
+        restrictions: draft.restrictions.filter(
+          (r) => r.participantId !== change.id && r.targetId !== change.id,
+        ),
       },
     };
   }
@@ -119,7 +155,7 @@ export function changeDraft(draft: DrawDraft, change: DraftChange): DraftResult 
     ok: true,
     draft: {
       ...draft,
-      participants: draft.participants.map((p) => p.id === change.id ? { ...p, name } : p),
+      participants: draft.participants.map((p) => (p.id === change.id ? { ...p, name } : p)),
     },
   };
 }

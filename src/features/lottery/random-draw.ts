@@ -43,18 +43,27 @@ export function drawRandomLottery(
     for (let index = targets.length - 1; index > 0; index--) {
       const value = random();
       if (!Number.isFinite(value) || value < 0 || value >= 1) {
-        return { status: "invalid", reason: "A fonte aleatória deve retornar valores entre 0 e 1." };
+        return {
+          status: "invalid",
+          reason: "A fonte aleatória deve retornar valores entre 0 e 1.",
+        };
       }
       const other = Math.floor(value * (index + 1));
       [targets[index], targets[other]] = [targets[other], targets[index]];
     }
-    if (remaining.some((id, index) => id === targets[index] || forbidden.get(id)?.has(targets[index]))) continue;
+    if (
+      remaining.some((id, index) => id === targets[index] || forbidden.get(id)?.has(targets[index]))
+    )
+      continue;
 
     const assignments = new Map(fixed);
     remaining.forEach((id, index) => assignments.set(id, targets[index]));
     return {
       status: "success",
-      assignments: participantIds.map((participantId) => ({ participantId, targetId: assignments.get(participantId)! })),
+      assignments: participantIds.map((participantId) => ({
+        participantId,
+        targetId: assignments.get(participantId)!,
+      })),
     };
   }
 

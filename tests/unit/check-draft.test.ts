@@ -20,9 +20,15 @@ test("informa entradas inválidas", () => {
 });
 
 test("distingue impossibilidade de limite de busca", () => {
-  assert.equal(checkDraft({ ...draft, restrictions: [
-    { participantId: "a", targetId: "b", type: "forbidden" },
-    { participantId: "a", targetId: "c", type: "forbidden" },
-  ] }).status, "unsatisfiable");
+  assert.equal(
+    checkDraft({
+      ...draft,
+      restrictions: [
+        { participantId: "a", targetId: "b", type: "forbidden" },
+        { participantId: "a", targetId: "c", type: "forbidden" },
+      ],
+    }).status,
+    "unsatisfiable",
+  );
   assert.equal(checkDraft(draft, 1).status, "search_limit");
 });

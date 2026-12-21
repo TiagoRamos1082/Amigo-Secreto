@@ -7,10 +7,7 @@ export type AuthState = {
   error?: string;
 };
 
-export async function signUp(
-  _prevState: AuthState,
-  formData: FormData,
-): Promise<AuthState> {
+export async function signUp(_prevState: AuthState, formData: FormData): Promise<AuthState> {
   const supabase = await createClient();
 
   const name = String(formData.get("name") ?? "").trim();
@@ -41,17 +38,12 @@ export async function signUp(
     return { error: error.message };
   }
 
-  const message = encodeURIComponent(
-    "Confira seu e-mail para confirmar o cadastro.",
-  );
+  const message = encodeURIComponent("Confira seu e-mail para confirmar o cadastro.");
 
   redirect(`/login?message=${message}`);
 }
 
-export async function signIn(
-  _prevState: AuthState,
-  formData: FormData,
-): Promise<AuthState> {
+export async function signIn(_prevState: AuthState, formData: FormData): Promise<AuthState> {
   const supabase = await createClient();
 
   const email = String(formData.get("email") ?? "").trim();

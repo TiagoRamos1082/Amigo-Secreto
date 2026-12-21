@@ -15,15 +15,22 @@ export function completePreview(
 ): PreviewCompletion {
   if (draft.status === "completed") return { status: "already_completed" };
   if (!draft.name.trim()) return { status: "invalid", message: "Informe o nome do sorteio." };
-  const result = drawRandomLottery({
-    participantIds: draft.participants.map((participant) => participant.id),
-    restrictions: draft.restrictions,
-    maxSteps,
-  }, random);
+  const result = drawRandomLottery(
+    {
+      participantIds: draft.participants.map((participant) => participant.id),
+      restrictions: draft.restrictions,
+      maxSteps,
+    },
+    random,
+  );
   switch (result.status) {
-    case "success": return { status: "completed", draft: { ...draft, status: "completed" } };
-    case "invalid": return { status: "invalid", message: result.reason };
-    case "unsatisfiable": return { status: "unsatisfiable" };
-    case "search_limit": return { status: "search_limit" };
+    case "success":
+      return { status: "completed", draft: { ...draft, status: "completed" } };
+    case "invalid":
+      return { status: "invalid", message: result.reason };
+    case "unsatisfiable":
+      return { status: "unsatisfiable" };
+    case "search_limit":
+      return { status: "search_limit" };
   }
 }

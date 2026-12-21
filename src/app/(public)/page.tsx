@@ -42,7 +42,12 @@ function GiftIllustration() {
         <circle cx="74" cy="224" r="4" />
         <circle cx="355" cy="193" r="5" />
       </g>
-      <path d="m115 48 7 9m214 195 9 5M43 168l10-3" stroke="#C85D4E" strokeWidth="5" strokeLinecap="round" />
+      <path
+        d="m115 48 7 9m214 195 9 5M43 168l10-3"
+        stroke="#C85D4E"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -52,12 +57,25 @@ export default function Home() {
     <main className="flex-1 bg-[#fff8ed] text-[#183c38]">
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 sm:px-8 sm:py-5">
         <Link href="/" className="flex items-center gap-2 text-xl font-bold tracking-tight">
-          <span aria-hidden="true" className="grid size-9 place-items-center rounded-xl bg-[#236a64] text-lg text-white">✦</span>
+          <span
+            aria-hidden="true"
+            className="grid size-9 place-items-center rounded-xl bg-[#236a64] text-lg text-white"
+          >
+            ✦
+          </span>
           Amigo Secreto
         </Link>
         <nav aria-label="Navegação principal" className="flex items-center gap-3 sm:gap-5">
-          <Link href="/login" className="inline-flex min-h-11 items-center text-sm font-semibold hover:underline">Entrar</Link>
-          <Link href="/cadastro" className="inline-flex min-h-11 items-center rounded-full bg-[#236a64] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#19534f]">
+          <Link
+            href="/login"
+            className="inline-flex min-h-11 items-center text-sm font-semibold hover:underline"
+          >
+            Entrar
+          </Link>
+          <Link
+            href="/cadastro"
+            className="inline-flex min-h-11 items-center rounded-full bg-[#236a64] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#19534f]"
+          >
             Criar conta
           </Link>
         </nav>
@@ -72,10 +90,17 @@ export default function Home() {
             Seu amigo secreto começa aqui.
           </h1>
           <p className="mt-5 max-w-lg text-base leading-relaxed sm:text-lg text-[#42605b]">
-            Organize os participantes, escolha as regras e faça o sorteio em poucos passos. Cada pessoa recebe seu próprio link para descobrir quem tirou.
+            Organize os participantes, escolha as regras e faça o sorteio em poucos passos. Cada
+            pessoa recebe seu próprio link para descobrir quem tirou.
           </p>
-          <Link href="/cadastro" className="mt-6 inline-flex min-h-11 items-center rounded-full sm:mt-8 bg-[#236a64] px-6 py-3.5 font-semibold text-white hover:bg-[#19534f]">
-            Começar um sorteio <span aria-hidden="true" className="ml-2">→</span>
+          <Link
+            href="/cadastro"
+            className="mt-6 inline-flex min-h-11 items-center rounded-full sm:mt-8 bg-[#236a64] px-6 py-3.5 font-semibold text-white hover:bg-[#19534f]"
+          >
+            Começar um sorteio{" "}
+            <span aria-hidden="true" className="ml-2">
+              →
+            </span>
           </Link>
         </div>
         <div className="flex min-w-0 justify-center rounded-[2rem] bg-[#f4a38e] px-4 py-3 sm:py-9">
@@ -83,12 +108,22 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="como-funciona" className="mx-auto max-w-6xl px-4 pb-10 pt-4 sm:px-8 sm:pb-16">
-        <h2 id="como-funciona" className="mb-6 text-2xl font-bold tracking-tight sm:text-3xl">Como funciona</h2>
+      <section
+        aria-labelledby="como-funciona"
+        className="mx-auto max-w-6xl px-4 pb-10 pt-4 sm:px-8 sm:pb-16"
+      >
+        <h2 id="como-funciona" className="mb-6 text-2xl font-bold tracking-tight sm:text-3xl">
+          Como funciona
+        </h2>
         <ol className="grid gap-3 sm:grid-cols-3 sm:gap-4">
           {steps.map((step, index) => (
-            <li key={step.title} className="rounded-2xl border border-[#e6dacc] bg-white/60 p-4 sm:p-6">
-              <span className="mb-4 inline-grid size-9 place-items-center rounded-full bg-[#fce0d3] font-bold text-[#8d4235]">{index + 1}</span>
+            <li
+              key={step.title}
+              className="rounded-2xl border border-[#e6dacc] bg-white/60 p-4 sm:p-6"
+            >
+              <span className="mb-4 inline-grid size-9 place-items-center rounded-full bg-[#fce0d3] font-bold text-[#8d4235]">
+                {index + 1}
+              </span>
               <h3 className="text-lg font-bold">{step.title}</h3>
               <p className="mt-2 leading-relaxed text-[#42605b]">{step.description}</p>
             </li>

@@ -9,13 +9,15 @@ export const metadata: Metadata = {
 
 export default function EmptyPanelPreview() {
   return (
-    <>
-      <DrawPanel draws={[]} />
-      <div className="bg-[#fff8ed] px-4 pb-8 text-sm sm:px-8">
-        <div className="mx-auto max-w-6xl">
-          <Link href="/preview/painel" className="inline-flex min-h-11 items-center font-semibold text-[#236a64] underline">Voltar à prévia com sorteios</Link>
-        </div>
+    <DrawPanel draws={[]}>
+      <div className="mt-4">
+        <Link
+          href="/preview/painel"
+          className="inline-flex min-h-11 items-center text-sm font-semibold text-[#236a64] underline"
+        >
+          Voltar à prévia com sorteios
+        </Link>
       </div>
-    </>
+    </DrawPanel>
   );
 }

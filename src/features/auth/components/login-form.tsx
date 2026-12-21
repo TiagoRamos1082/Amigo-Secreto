@@ -36,9 +36,7 @@ export default function LoginForm() {
         />
       </div>
 
-      {state.error && (
-        <p className="text-sm text-red-400">{state.error}</p>
-      )}
+      {state.error && <p className="text-sm text-red-400">{state.error}</p>}
 
       <button
         type="submit"

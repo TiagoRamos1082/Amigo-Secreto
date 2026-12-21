@@ -6,7 +6,10 @@ import type { DrawDraft } from "../../src/features/draws/domain/draft";
 const draft: DrawDraft = {
   name: "Família",
   status: "draft",
-  participants: [{ id: "a", name: "Ana" }, { id: "b", name: "Bruno" }],
+  participants: [
+    { id: "a", name: "Ana" },
+    { id: "b", name: "Bruno" },
+  ],
   restrictions: [],
 };
 
@@ -18,9 +21,13 @@ test("conclui a simulação válida sem alterar a entrada ou retornar pares", ()
 });
 
 test("não conclui uma simulação impossível ou com busca limitada", () => {
-  assert.equal(completePreview({ ...draft, restrictions: [
-    { participantId: "a", targetId: "b", type: "forbidden" },
-  ] }).status, "unsatisfiable");
+  assert.equal(
+    completePreview({
+      ...draft,
+      restrictions: [{ participantId: "a", targetId: "b", type: "forbidden" }],
+    }).status,
+    "unsatisfiable",
+  );
   assert.equal(completePreview(draft, 1).status, "search_limit");
   assert.equal(completePreview({ ...draft, participants: [] }).status, "invalid");
 });

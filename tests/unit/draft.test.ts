@@ -11,23 +11,38 @@ test("adiciona nomes repetidos com identificadores diferentes sem alterar a entr
   const second = changeDraft(first.draft, { type: "add", participant: { id: "2", name: "Ana" } });
   assert.equal(second.ok, true);
   if (!second.ok) return;
-  assert.deepEqual(second.draft.participants, [{ id: "1", name: "Ana" }, { id: "2", name: "Ana" }]);
+  assert.deepEqual(second.draft.participants, [
+    { id: "1", name: "Ana" },
+    { id: "2", name: "Ana" },
+  ]);
   assert.equal(initial.participants.length, 0);
 });
 
 test("valida nomes, identificadores e limite de participantes", () => {
   assert.equal(changeDraft(initial, { type: "rename", name: " " }).ok, false);
-  assert.equal(changeDraft(initial, { type: "add", participant: { id: "1", name: " " } }).ok, false);
+  assert.equal(
+    changeDraft(initial, { type: "add", participant: { id: "1", name: " " } }).ok,
+    false,
+  );
   const full: DrawDraft = {
     ...initial,
     participants: Array.from({ length: 32 }, (_, i) => ({ id: String(i), name: "Ana" })),
   };
-  assert.equal(changeDraft(full, { type: "add", participant: { id: "33", name: "Bia" } }).ok, false);
+  assert.equal(
+    changeDraft(full, { type: "add", participant: { id: "33", name: "Bia" } }).ok,
+    false,
+  );
   assert.equal(changeDraft(full, { type: "add", participant: { id: "1", name: "Bia" } }).ok, false);
 });
 
 test("edita e remove pelo identificador", () => {
-  const draft: DrawDraft = { ...initial, participants: [{ id: "1", name: "Ana" }, { id: "2", name: "Ana" }] };
+  const draft: DrawDraft = {
+    ...initial,
+    participants: [
+      { id: "1", name: "Ana" },
+      { id: "2", name: "Ana" },
+    ],
+  };
   const edited = changeDraft(draft, { type: "edit", id: "2", name: " Bia " });
   assert.equal(edited.ok, true);
   if (!edited.ok) return;
@@ -39,5 +54,8 @@ test("edita e remove pelo identificador", () => {
 });
 
 test("impede alterações após conclusão", () => {
-  assert.equal(changeDraft({ ...initial, status: "completed" }, { type: "rename", name: "Outro" }).ok, false);
+  assert.equal(
+    changeDraft({ ...initial, status: "completed" }, { type: "rename", name: "Outro" }).ok,
+    false,
+  );
 });

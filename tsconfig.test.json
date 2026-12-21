@@ -9,5 +9,9 @@
     "esModuleInterop": true,
     "skipLibCheck": true
   },
-  "include": ["src/features/lottery/**/*.ts", "src/features/draws/domain/**/*.ts", "tests/unit/**/*.ts"]
+  "include": [
+    "src/features/lottery/**/*.ts",
+    "src/features/draws/domain/**/*.ts",
+    "tests/unit/**/*.ts"
+  ]
 }

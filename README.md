@@ -19,12 +19,16 @@ Para utilizar os recursos que dependem do Supabase, o ambiente local precisa est
 
 ```bash
 npm run dev
+npm run check
+npm run format
 npm run lint
 npm run typecheck
 npm test
 npm run build
 npm run start
 ```
+
+O comando `check` verifica formatação, lint, TypeScript e testes. O comando `format` aplica a formatação do Prettier aos arquivos de código e configuração.
 
 O comando `start` utiliza a compilação de produção gerada por `build`.
 

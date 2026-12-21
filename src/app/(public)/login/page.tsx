@@ -13,18 +13,12 @@ async function LoginContent({ searchParams }: LoginPageProps) {
 
   return (
     <div className="w-full max-w-md rounded-xl border border-gray-800 bg-gray-900 p-8">
-      <h1 className="mb-2 text-3xl font-bold text-white">
-        Bem-vindo de volta!
-      </h1>
+      <h1 className="mb-2 text-3xl font-bold text-white">Bem-vindo de volta!</h1>
 
-      <p className="mb-8 text-gray-400">
-        Entre na sua conta para organizar seus sorteios.
-      </p>
+      <p className="mb-8 text-gray-400">Entre na sua conta para organizar seus sorteios.</p>
 
       {message && (
-        <p className="mb-5 rounded-lg bg-green-900/40 p-3 text-sm text-green-300">
-          {message}
-        </p>
+        <p className="mb-5 rounded-lg bg-green-900/40 p-3 text-sm text-green-300">{message}</p>
       )}
 
       <LoginForm />

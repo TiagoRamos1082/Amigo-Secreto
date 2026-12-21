@@ -42,15 +42,20 @@ export function assignLottery({
   for (const rule of restrictions) {
     const { participantId, targetId, type } = rule;
     if (!ids.has(participantId) || !ids.has(targetId) || participantId === targetId) {
-      return { status: "invalid", reason: "A restrição deve relacionar dois participantes distintos do sorteio." };
+      return {
+        status: "invalid",
+        reason: "A restrição deve relacionar dois participantes distintos do sorteio.",
+      };
     }
     if (type === "forbidden") {
       const targets = forbidden.get(participantId) ?? new Set<string>();
       targets.add(targetId);
       forbidden.set(participantId, targets);
     } else if (type === "fixed") {
-      if ((fixed.has(participantId) && fixed.get(participantId) !== targetId) ||
-          (fixedTargets.has(targetId) && fixedTargets.get(targetId) !== participantId)) {
+      if (
+        (fixed.has(participantId) && fixed.get(participantId) !== targetId) ||
+        (fixedTargets.has(targetId) && fixedTargets.get(targetId) !== participantId)
+      ) {
         return { status: "invalid", reason: "Existem atribuições fixas conflitantes." };
       }
       fixed.set(participantId, targetId);
@@ -60,15 +65,18 @@ export function assignLottery({
     }
   }
 
-  const allowed = new Map(participantIds.map((id) => [
-    id,
-    participantIds.filter((target) =>
-      target !== id &&
-      !forbidden.get(id)?.has(target) &&
-      (!fixed.has(id) || fixed.get(id) === target) &&
-      (!fixedTargets.has(target) || fixedTargets.get(target) === id)
-    ),
-  ]));
+  const allowed = new Map(
+    participantIds.map((id) => [
+      id,
+      participantIds.filter(
+        (target) =>
+          target !== id &&
+          !forbidden.get(id)?.has(target) &&
+          (!fixed.has(id) || fixed.get(id) === target) &&
+          (!fixedTargets.has(target) || fixedTargets.get(target) === id),
+      ),
+    ]),
+  );
   const assignments = new Map<string, string>();
   const used = new Set<string>();
   let steps = 0;

@@ -16,9 +16,13 @@ export function checkDraft(draft: DrawDraft, maxSteps?: number): DraftCheck {
     maxSteps,
   });
   switch (result.status) {
-    case "success": return { status: "ready" };
-    case "invalid": return { status: "invalid", message: result.reason };
-    case "unsatisfiable": return { status: "unsatisfiable" };
-    case "search_limit": return { status: "search_limit" };
+    case "success":
+      return { status: "ready" };
+    case "invalid":
+      return { status: "invalid", message: result.reason };
+    case "unsatisfiable":
+      return { status: "unsatisfiable" };
+    case "search_limit":
+      return { status: "search_limit" };
   }
 }
