@@ -88,12 +88,18 @@ O sistema deve executar o sorteio somente quando houver participantes suficiente
 Se não houver solução, o sorteio não deve ser parcialmente gravado nem marcado como concluído.
 
 ### RF-07 — Links individuais
-Após a execução bem-sucedida, o sistema deve gerar um token secreto e aleatório para cada participante. Cada token deve permitir consultar somente o resultado daquele participante.
+Após a execução bem-sucedida, o sistema deve gerar um ID aleatório e exclusivo para cada participante.
 
-Os tokens devem possuir entropia suficiente para tornar inviável a adivinhação prática. O banco deve armazenar somente o hash criptográfico do token, nunca o token em texto puro.
+O ID será o único identificador presente no link individual, no formato `/s/{id}`. Ele deve ser gerado com um gerador criptograficamente seguro, possuir entropia suficiente para impedir adivinhações práticas e não seguir sequências previsíveis.
+
+O banco deve armazenar somente o hash SHA-256 do ID, nunca o ID original.
 
 ### RF-08 — Consultar resultado
-Ao acessar um link válido, o participante deve visualizar o nome da pessoa que tirou. Um token inválido ou inexistente deve apresentar uma mensagem genérica de link inválido ou indisponível, sem revelar dados do sorteio.
+Ao acessar um link válido, o participante deve visualizar somente o nome da pessoa que tirou.
+
+O servidor deve calcular o hash do ID recebido e localizar o resultado correspondente.
+
+Um ID inválido ou inexistente deve apresentar uma mensagem genérica de link inválido ou indisponível, sem revelar dados do sorteio.
 
 ### RF-09 — Distribuir links
 O painel do organizador deve exibir cada participante com uma ação para copiar seu link individual. Deve existir também uma ação para copiar todos os links em um formato organizado.
@@ -112,9 +118,10 @@ Depois que o sorteio for concluído, o sistema não deve permitir alterar partic
 - Operações privilegiadas devem ocorrer no servidor.
 - A chave `service_role` do Supabase nunca pode ser exposta ao navegador.
 - As políticas RLS devem restringir o acesso aos dados de acordo com o proprietário e com as regras de cada recurso.
-- O endpoint de consulta de resultado deve validar o token no servidor e retornar apenas o nome sorteado.
-- Tokens devem ser gerados com gerador criptograficamente seguro.
-- Respostas e logs não devem registrar tokens em texto puro.
+- O endpoint de consulta deve validar o ID no servidor e retornar apenas o nome sorteado.
+- IDs devem ser gerados com gerador criptograficamente seguro e possuir entropia suficiente.
+- O banco deve armazenar somente o hash SHA-256 dos IDs.
+- Respostas e logs não devem registrar IDs em texto puro.
 
 ### RNF-02 — Privacidade
 O organizador não deve ter uma tela, endpoint ou consulta que revele a relação completa dos resultados. O acesso aos resultados deve ocorrer exclusivamente pelo token individual.
@@ -139,7 +146,7 @@ A aplicação deve poder ser implantada na Vercel e utilizar Supabase como servi
 - RN-REG-07: conflitos ou impossibilidade de solução devem impedir a conclusão do sorteio.
 - RN-REG-08: um sorteio concluído não pode ser editado na primeira versão.
 - RN-REG-09: o organizador não pode visualizar os resultados individuais.
-- RN-REG-10: um link individual dá acesso somente ao resultado associado ao seu token.
+- RN-REG-10: um ID aleatório individual dá acesso somente ao resultado associado a ele.
 
 ## 8. Fluxos principais
 
@@ -164,8 +171,8 @@ A aplicação deve poder ser implantada na Vercel e utilizar Supabase como servi
 
 ### Fluxo C — Consultar resultado
 1. Participante abre seu link.
-2. O servidor calcula o hash do token recebido.
-3. O servidor localiza o registro correspondente.
+2. O servidor calcula o hash do ID recebido.
+3. O servidor localiza o registro correspondente ao hash.
 4. Se válido, retorna somente o nome da pessoa sorteada.
 5. Se inválido, apresenta uma mensagem genérica.
 
@@ -183,8 +190,8 @@ A aplicação deve poder ser implantada na Vercel e utilizar Supabase como servi
 - [ ] O sistema respeita proibições e atribuições fixas.
 - [ ] O sistema identifica quando não existe solução válida.
 - [ ] Cada participante tira uma pessoa e é tirado por uma pessoa.
-- [ ] Cada participante recebe um token individual não previsível.
-- [ ] O banco armazena o hash, não o token em texto puro.
+- [ ] Cada participante recebe um ID individual aleatório e não previsível.
+- [ ] O banco armazena o hash SHA-256 do ID, não o ID original.
 - [ ] Um link válido mostra somente o resultado correspondente.
 - [ ] Um link inválido não revela informações do sorteio.
 - [ ] O organizador consegue copiar um link ou todos os links.

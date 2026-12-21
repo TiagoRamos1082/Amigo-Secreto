@@ -89,19 +89,19 @@ As tarefas estão organizadas em fases. Cada item deve ser concluído e validado
 
 **Critério de conclusão:** algoritmo retorna uma atribuição completa válida ou informa que não encontrou solução; nunca retorna resultado parcial.
 
-## Fase 7 — Tokens e consulta de resultado
+## Fase 7 — IDs individuais e consulta de resultado
 
-- [ ] T054 Implementar geração de token com gerador criptograficamente seguro.
-- [ ] T055 Implementar cálculo SHA-256 do token.
-- [ ] T056 Implementar operação de servidor para consultar resultado por hash.
+- [ ] T054 Implementar geração de ID aleatório e exclusivo para cada participante, utilizando gerador criptograficamente seguro.
+- [ ] T055 Implementar cálculo SHA-256 do ID.
+- [ ] T056 Implementar operação de servidor para consultar resultado utilizando o hash do ID.
 - [ ] T057 Garantir que a consulta retorne somente o nome da pessoa sorteada.
-- [ ] T058 Criar rota/página `/s/[token]`.
-- [ ] T059 Implementar mensagem genérica para token inválido.
+- [ ] T058 Criar rota/página `/s/[id]`.
+- [ ] T059 Implementar mensagem genérica para ID inválido.
 - [ ] T060 Configurar página para não indexação.
-- [ ] T061 Evitar registrar tokens em logs.
-- [ ] T062 Criar testes para token válido, inválido e isolamento entre participantes.
+- [ ] T061 Evitar registrar IDs em logs.
+- [ ] T062 Criar testes para ID válido, inválido e isolamento entre participantes.
 
-**Critério de conclusão:** cada token permite consultar somente um resultado e o banco não armazena o token original.
+**Critério de conclusão:** cada ID aleatório permite consultar somente um resultado e o banco não armazena o ID original.
 
 ## Fase 8 — Conclusão atômica do sorteio
 

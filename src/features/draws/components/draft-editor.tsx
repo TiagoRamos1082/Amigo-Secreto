@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import RestrictionEditor from "./restriction-editor";
 import DemoLinkDistribution from "./demo-link-distribution";
+import PreviewParticipantRow from "./preview-participant-row";
 import { completePreview } from "../domain/complete-preview";
 import { checkDraft, type DraftCheck } from "../domain/check-draft";
 import { changeDraft, type DraftChange, type DrawDraft } from "../domain/draft";
@@ -178,22 +179,16 @@ export default function DraftEditor({
         </form>
         <ul className="mt-5 divide-y divide-[#e6dacc]" aria-label="Participantes">
           {draft.participants.map((participant) => (
-            <li key={participant.id} className="py-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="min-w-0 break-words font-semibold">{participant.name}</span>
-                <div className="flex gap-2">
-                  <button
-                    className="min-h-11 px-3 text-sm font-semibold text-[#9d4035] hover:underline"
-                    type="button"
-                    onClick={() => {
-                      apply({ type: "remove", id: participant.id }, "Participante removido.");
-                    }}
-                  >
-                    Remover
-                  </button>
-                </div>
-              </div>
-            </li>
+            <PreviewParticipantRow
+              key={participant.id}
+              participant={participant}
+              onEdit={(name) =>
+                apply({ type: "edit", id: participant.id, name }, "Participante atualizado.")
+              }
+              onRemove={() => {
+                apply({ type: "remove", id: participant.id }, "Participante removido.");
+              }}
+            />
           ))}
         </ul>
         {draft.participants.length === 0 && (

@@ -59,3 +59,21 @@ test("impede alterações após conclusão", () => {
     false,
   );
 });
+
+test("renomear preserva as restrições associadas ao participante", () => {
+  const draft: DrawDraft = {
+    ...initial,
+    participants: [
+      { id: "1", name: "Ana" },
+      { id: "2", name: "Bruno" },
+    ],
+    restrictions: [{ type: "forbidden", participantId: "1", targetId: "2" }],
+  };
+  const result = changeDraft(draft, { type: "edit", id: "1", name: " Ana Maria " });
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+  assert.equal(result.draft.participants[0].name, "Ana Maria");
+  assert.deepEqual(result.draft.restrictions, draft.restrictions);
+  assert.equal(draft.participants[0].name, "Ana");
+  assert.equal(changeDraft(draft, { type: "edit", id: "1", name: " " }).ok, false);
+});
