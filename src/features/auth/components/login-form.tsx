@@ -2,9 +2,10 @@
 
 import { useActionState } from "react";
 import { signIn } from "@/features/auth/actions";
+import SubmitButton from "@/components/submit-button";
 
 export default function LoginForm() {
-  const [state, formAction, pending] = useActionState(signIn, {});
+  const [state, formAction] = useActionState(signIn, {});
 
   return (
     <form action={formAction} className="space-y-5">
@@ -38,13 +39,12 @@ export default function LoginForm() {
 
       {state.error && <p className="text-sm text-red-400">{state.error}</p>}
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-500 disabled:opacity-50"
+      <SubmitButton
+        loadingText="Entrando..."
+        className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-500"
       >
-        {pending ? "Entrando..." : "Entrar"}
-      </button>
+        Entrar
+      </SubmitButton>
     </form>
   );
 }

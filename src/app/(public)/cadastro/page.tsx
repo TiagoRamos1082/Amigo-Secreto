@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { signUp } from "@/features/auth/actions";
+import SubmitButton from "@/components/submit-button";
 
 export default function CadastroPage() {
-  const [state, formAction, pending] = useActionState(signUp, {});
+  const [state, formAction] = useActionState(signUp, {});
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-gray-950 px-4">
@@ -60,13 +61,12 @@ export default function CadastroPage() {
 
           {state.error && <p className="text-sm text-red-400">{state.error}</p>}
 
-          <button
-            type="submit"
-            disabled={pending}
-            className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-500 disabled:opacity-50"
+          <SubmitButton
+            loadingText="Criando conta..."
+            className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-500"
           >
-            {pending ? "Criando conta..." : "Criar conta"}
-          </button>
+            Criar conta
+          </SubmitButton>
         </form>
 
         <p className="mt-6 text-center text-sm text-gray-400">

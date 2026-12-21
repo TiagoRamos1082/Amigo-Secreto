@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SubmitButton from "@/components/submit-button";
 import { notFound } from "next/navigation";
 import { getDraw } from "@/features/draws/data/draws";
 import {
@@ -81,7 +82,9 @@ export default async function DrawPage({
                 maxLength={120}
                 className={input}
               />
-              <button className={button}>Salvar nome</button>
+              <SubmitButton className={button} loadingText="Salvando...">
+                Salvar nome
+              </SubmitButton>
             </form>
           </section>
         )}
@@ -97,7 +100,9 @@ export default async function DrawPage({
                 placeholder="Nome do participante"
                 className={input}
               />
-              <button className={button}>Adicionar</button>
+              <SubmitButton className={button} loadingText="Adicionando...">
+                Adicionar
+              </SubmitButton>
             </form>
           )}
           {!participants.length && <p className="mt-3">Nenhum participante adicionado.</p>}
@@ -115,14 +120,17 @@ export default async function DrawPage({
                       maxLength={120}
                       className={input}
                     />
-                    <button className={secondary}>Salvar</button>
-                    <button
+                    <SubmitButton className={secondary} loadingText="Salvando...">
+                      Salvar
+                    </SubmitButton>
+                    <SubmitButton
+                      loadingText="Removendo..."
                       formAction={removeParticipant.bind(null, id)}
                       formNoValidate
                       className={secondary}
                     >
                       Remover
-                    </button>
+                    </SubmitButton>
                   </form>
                 ) : (
                   person.name
@@ -155,7 +163,9 @@ export default async function DrawPage({
                   </option>
                 ))}
               </select>
-              <button className={button}>Adicionar regra</button>
+              <SubmitButton className={button} loadingText="Adicionando...">
+                Adicionar regra
+              </SubmitButton>
             </form>
           )}
           {!restrictions.length && <p className="mt-3">Nenhuma regra adicionada.</p>}
@@ -170,7 +180,9 @@ export default async function DrawPage({
                 {editable && (
                   <form action={removeRestriction.bind(null, id)}>
                     <input type="hidden" name="restriction" value={rule.id} />
-                    <button className={secondary}>Remover regra</button>
+                    <SubmitButton className={secondary} loadingText="Removendo...">
+                      Remover regra
+                    </SubmitButton>
                   </form>
                 )}
               </li>
@@ -179,7 +191,9 @@ export default async function DrawPage({
         </section>
         {editable && (
           <form action={checkDraw.bind(null, id)}>
-            <button className={button}>Verificar regras</button>
+            <SubmitButton className={button} loadingText="Verificando...">
+              Verificar regras
+            </SubmitButton>
           </form>
         )}
         <p className="text-sm text-[#42605b]">

@@ -28,13 +28,25 @@ function refresh(id: string) {
 export async function createDraw(form: FormData) {
   const { client, user } = await drawClient();
   const name = value(form, "name");
+  const requestId = value(form, "requestId");
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestId))
+    redirect("/dashboard?erro=Atualize%20a%20p%C3%A1gina%20e%20tente%20novamente.");
   if (!name || name.length > 120)
     redirect("/dashboard?erro=Informe%20um%20nome%20de%20at%C3%A9%20120%20caracteres.");
   const { data, error } = await client
     .from("draws")
-    .insert({ name, owner_id: user.id })
+    .insert({ id: requestId, name, owner_id: user.id })
     .select("id")
     .single();
+  if (error?.code === "23505") {
+    const { data: existing } = await client
+      .from("draws")
+      .select("id")
+      .eq("id", requestId)
+      .eq("owner_id", user.id)
+      .maybeSingle();
+    if (existing) redirect(`/sorteios/${existing.id}`);
+  }
   if (error || !data)
     redirect("/dashboard?erro=N%C3%A3o%20foi%20poss%C3%ADvel%20criar%20o%20sorteio.");
   revalidatePath("/dashboard");

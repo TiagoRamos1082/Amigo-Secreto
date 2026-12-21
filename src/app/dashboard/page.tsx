@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { randomUUID } from "node:crypto";
+import SubmitButton from "@/components/submit-button";
 import type { Metadata } from "next";
 import { signOut } from "@/features/auth/actions";
 import { createDraw } from "@/features/draws/data/actions";
@@ -35,9 +37,12 @@ export default async function Dashboard({
             ✦ Amigo Secreto
           </Link>
           <form action={signOut}>
-            <button className="min-h-11 rounded-full border border-[#236a64] px-5 font-semibold">
+            <SubmitButton
+              loadingText="Saindo..."
+              className="min-h-11 rounded-full border border-[#236a64] px-5 font-semibold"
+            >
               Sair
-            </button>
+            </SubmitButton>
           </form>
         </header>
         <p className="mt-8 text-sm font-semibold text-[#236a64]">Área do organizador</p>
@@ -46,6 +51,7 @@ export default async function Dashboard({
           action={createDraw}
           className="my-8 rounded-3xl border border-[#e6dacc] bg-white/70 p-5"
         >
+          <input type="hidden" name="requestId" value={randomUUID()} />
           <h2 className="text-xl font-bold">Criar sorteio</h2>
           <label htmlFor="name" className="mt-3 block font-semibold">
             Nome do sorteio
@@ -58,9 +64,12 @@ export default async function Dashboard({
               maxLength={120}
               className="min-h-11 min-w-0 flex-1 rounded-xl border border-[#d9c9b8] bg-white px-3"
             />
-            <button className="min-h-11 rounded-full bg-[#236a64] px-5 font-semibold text-white">
+            <SubmitButton
+              loadingText="Criando..."
+              className="min-h-11 rounded-full bg-[#236a64] px-5 font-semibold text-white"
+            >
               Criar sorteio
-            </button>
+            </SubmitButton>
           </div>
         </form>
         {erro && (
