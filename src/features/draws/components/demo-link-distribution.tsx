@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { formatDemoLinks, makeDemoLinks } from "../domain/demo-links";
 import type { Participant } from "../domain/draft";
 
@@ -46,6 +47,9 @@ export default function DemoLinkDistribution({ participants }: { participants: r
           </li>
         ))}
       </ul>
+      <Link href="/preview/resultado" className="mt-3 inline-flex min-h-11 items-center font-semibold text-[#236a64] underline">
+        Ver exemplo da tela do participante
+      </Link>
       {feedback && <p role="status" className="mt-3 text-sm font-semibold text-[#236a64]">{feedback}</p>}
       {manualCopy && (
         <textarea
