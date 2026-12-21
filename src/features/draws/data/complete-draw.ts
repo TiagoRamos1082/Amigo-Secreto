@@ -123,10 +123,10 @@ export async function completeDraw(
         url: assignment.url,
       })),
     };
-  } catch {
+  } catch (error) {
     return {
       ...initialState,
-      message: "Ocorreu um erro ao concluir o sorteio. Confira a configuração do servidor.",
+      message: error instanceof Error ? error.message : String(error),
     };
   }
 }
