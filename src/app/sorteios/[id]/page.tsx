@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SubmitButton from "@/components/submit-button";
+import RestrictionFields from "@/features/draws/components/restriction-fields";
 import { notFound } from "next/navigation";
 import { getDraw } from "@/features/draws/data/draws";
 import {
@@ -125,32 +126,7 @@ export default async function DrawPage({
           <h2 className="text-xl font-bold">Restrições</h2>
           {editable && participants.length >= 2 && (
             <form action={addRestriction.bind(null, id)} className="mt-3 space-y-3">
-              <div className="flex flex-wrap gap-2">
-                <select aria-label="Participante" name="participant" required className={input}>
-                  <option value="">Participante</option>
-                  {participants.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name}
-                    </option>
-                  ))}
-                </select>
-                <select aria-label="Regra" name="type" className={input}>
-                  <option value="forbidden">Não pode tirar</option>
-                  <option value="fixed">Deve tirar</option>
-                </select>
-                <select aria-label="Destinatário" name="target" required className={input}>
-                  <option value="">Destinatário</option>
-                  {participants.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <label className="flex min-h-11 items-center gap-3 rounded-xl bg-[#fff8ed] px-3 py-2 text-sm font-semibold">
-                <input type="checkbox" name="reciprocal" className="size-5 accent-[#236a64]" />
-                Aplicar para ambas as partes?
-              </label>
+              <RestrictionFields participants={participants} />
               <SubmitButton className={button} loadingText="Adicionando...">
                 Adicionar regra
               </SubmitButton>

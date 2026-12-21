@@ -34,7 +34,7 @@ export default function RestrictionEditor({
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const restriction = { participantId, targetId, type };
-    const applyInverse = reciprocal;
+    const applyInverse = type === "forbidden" && reciprocal;
     const change: DraftChange = applyInverse
       ? {
           type: "saveReciprocalRestriction",
@@ -112,22 +112,22 @@ export default function RestrictionEditor({
             </select>
           </label>
         </div>
-        <label className="mt-4 flex min-h-11 cursor-pointer items-start gap-3 rounded-xl bg-[#fff8ed] px-3 py-3">
-          <input
-            type="checkbox"
-            checked={reciprocal}
-            onChange={(e) => setReciprocal(e.target.checked)}
-            className="mt-0.5 size-5 shrink-0 accent-[#236a64]"
-          />
-          <span>
-            <span className="block text-sm font-semibold">Aplicar para ambas as partes?</span>
-            <span className="mt-1 block text-sm text-[#42605b]">
-              {type === "forbidden"
-                ? "Os dois participantes ficam impedidos de tirar um ao outro."
-                : "Cada participante deve tirar o outro."}
+        {type === "forbidden" && (
+          <label className="mt-4 flex min-h-11 cursor-pointer items-start gap-3 rounded-xl bg-[#fff8ed] px-3 py-3">
+            <input
+              type="checkbox"
+              checked={reciprocal}
+              onChange={(e) => setReciprocal(e.target.checked)}
+              className="mt-0.5 size-5 shrink-0 accent-[#236a64]"
+            />
+            <span>
+              <span className="block text-sm font-semibold">Aplicar para ambas as partes?</span>
+              <span className="mt-1 block text-sm text-[#42605b]">
+                Os dois participantes ficam impedidos de tirar um ao outro.
+              </span>
             </span>
-          </span>
-        </label>
+          </label>
+        )}
         <div className="mt-4 flex flex-wrap gap-2">
           <button type="submit" className={buttonClass} disabled={draft.participants.length < 2}>
             {editingIndex >= 0 ? "Salvar restrição" : "Adicionar restrição"}

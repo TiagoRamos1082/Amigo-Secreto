@@ -117,7 +117,7 @@ export async function addRestriction(id: string, form: FormData) {
     type,
   };
   const rows = [rule];
-  if (form.get("reciprocal") === "on") {
+  if (type === "forbidden" && form.get("reciprocal") === "on") {
     const { data: existing, error: readError } = await client
       .from("draw_restrictions")
       .select("participant_id, target_participant_id, type")
