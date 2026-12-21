@@ -51,3 +51,9 @@ A função em `src/features/lottery/assign.ts` recebe identificadores e restriç
 Com o servidor local ativo, abra [a prévia do painel](http://localhost:3000/preview/painel). A página usa dados de exemplo e permite visualizar também o estado vazio. A integração com dados reais permanece pendente.
 
 A [prévia de preparação](http://localhost:3000/preview/sorteio) permite editar o nome e os participantes localmente. Os dados são reiniciados ao recarregar a página.
+
+## Espaço local de demonstração
+
+Abra [o espaço local](http://localhost:3000/preview/espaco-local) para criar e editar vários sorteios no mesmo navegador. Os rascunhos são salvos no armazenamento local do navegador e podem ser reabertos após recarregar. A conclusão e os links continuam demonstrativos. Os dados não são sincronizados entre dispositivos e podem ser perdidos ao limpar os dados do navegador.
+
+A integração com contas, persistência de produção e distribuição de resultados reais permanece pendente.

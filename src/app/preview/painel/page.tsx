@@ -21,6 +21,12 @@ export default function PanelPreview() {
         <p>Dados de exemplo para visualização.</p>
         <div className="flex flex-wrap gap-x-5">
           <Link
+            href="/preview/espaco-local"
+            className="inline-flex min-h-11 items-center font-semibold text-[#236a64] underline"
+          >
+            Abrir espaço local
+          </Link>
+          <Link
             href="/preview/sorteio"
             className="inline-flex min-h-11 items-center font-semibold text-[#236a64] underline"
           >

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import RestrictionEditor from "./restriction-editor";
 import DemoLinkDistribution from "./demo-link-distribution";
 import { completePreview } from "../domain/complete-preview";
@@ -23,20 +23,34 @@ const fieldClass =
 const primaryClass =
   "inline-flex min-h-11 items-center justify-center rounded-full bg-[#236a64] px-5 font-semibold text-white hover:bg-[#19534f] focus-visible:outline-2 focus-visible:outline-offset-2";
 
-export default function DraftEditor() {
-  const [draft, setDraft] = useState<DrawDraft>(initialDraft);
-  const [drawName, setDrawName] = useState(initialDraft.name);
+export default function DraftEditor({
+  startingDraft = initialDraft,
+  onDraftChange,
+  onBack,
+}: {
+  startingDraft?: DrawDraft;
+  onDraftChange?: (draft: DrawDraft, previous: DrawDraft) => boolean;
+  onBack?: () => void;
+}) {
+  const [draft, setDraft] = useState<DrawDraft>(startingDraft);
+  const [drawName, setDrawName] = useState(startingDraft.name);
   const [newName, setNewName] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editName, setEditName] = useState("");
   const [notice, setNotice] = useState<{ text: string; error: boolean } | null>(null);
   const [check, setCheck] = useState<DraftCheck | null>(null);
-  const nextId = useRef(4);
 
   function apply(change: DraftChange, success: string) {
     const result = changeDraft(draft, change);
     if (!result.ok) {
       setNotice({ text: result.message, error: true });
+      return false;
+    }
+    if (onDraftChange && !onDraftChange(result.draft, draft)) {
+      setNotice({
+        text: "Não foi possível salvar. Volte à lista e abra o sorteio novamente.",
+        error: true,
+      });
       return false;
     }
     setDraft(result.draft);
@@ -49,11 +63,10 @@ export default function DraftEditor() {
     event.preventDefault();
     if (
       apply(
-        { type: "add", participant: { id: String(nextId.current), name: newName } },
+        { type: "add", participant: { id: crypto.randomUUID(), name: newName } },
         "Participante adicionado.",
       )
     ) {
-      nextId.current++;
       setNewName("");
     }
   }
@@ -61,6 +74,13 @@ export default function DraftEditor() {
   function finishPreview() {
     const result = completePreview(draft);
     if (result.status === "completed") {
+      if (onDraftChange && !onDraftChange(result.draft, draft)) {
+        setNotice({
+          text: "Não foi possível salvar. Volte à lista e abra o sorteio novamente.",
+          error: true,
+        });
+        return;
+      }
       setDraft(result.draft);
       setNotice(null);
       setCheck(null);
@@ -70,6 +90,10 @@ export default function DraftEditor() {
   }
 
   function restartPreview() {
+    if (onBack) {
+      onBack();
+      return;
+    }
     setDraft(initialDraft);
     setDrawName(initialDraft.name);
     setNewName("");
@@ -77,7 +101,6 @@ export default function DraftEditor() {
     setEditName("");
     setNotice(null);
     setCheck(null);
-    nextId.current = 4;
   }
 
   if (draft.status === "completed") {
@@ -95,7 +118,7 @@ export default function DraftEditor() {
         </p>
         <DemoLinkDistribution participants={draft.participants} />
         <button type="button" className={`${primaryClass} mt-5`} onClick={restartPreview}>
-          Reiniciar prévia
+          {onBack ? "Voltar aos sorteios" : "Reiniciar prévia"}
         </button>
       </section>
     );
