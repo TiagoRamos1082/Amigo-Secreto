@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import RestrictionEditor from "./restriction-editor";
 import DemoLinkDistribution from "./demo-link-distribution";
 import PreviewParticipantRow from "./preview-participant-row";
+import HoldReopenButton from "./hold-reopen-button";
 import { completePreview } from "../domain/complete-preview";
 import { checkDraft, type DraftCheck } from "../domain/check-draft";
 import { changeDraft, type DraftChange, type DrawDraft } from "../domain/draft";
@@ -103,11 +104,9 @@ export default function DraftEditor({
   }
 
   function reopenPreview() {
-    if (!window.confirm("Voltar à preparação com os mesmos participantes e regras?")) return;
     const next: DrawDraft = { ...draft, status: "draft" };
     if (onReopen && !onReopen(draft)) {
-      setNotice({ text: "Não foi possível reabrir. Abra o sorteio novamente.", error: true });
-      return;
+      return false;
     }
     setDraft(next);
     setCheck(null);
@@ -115,6 +114,7 @@ export default function DraftEditor({
       text: "Sorteio reaberto. Verifique as regras para sortear novamente.",
       error: false,
     });
+    return true;
   }
 
   if (draft.status === "completed") {
@@ -131,9 +131,9 @@ export default function DraftEditor({
           Simulação concluída. Os links abaixo são demonstrativos.
         </p>
         <DemoLinkDistribution participants={draft.participants} />
-        <button type="button" className={`${primaryClass} mt-5`} onClick={reopenPreview}>
-          Voltar à validação
-        </button>{" "}
+        <div className="mt-5">
+          <HoldReopenButton onReopen={reopenPreview} />
+        </div>
         {notice && <p role="alert">{notice.text}</p>}
         <button type="button" className={`${primaryClass} mt-5`} onClick={restartPreview}>
           {onBack ? "Voltar aos sorteios" : "Reiniciar prévia"}

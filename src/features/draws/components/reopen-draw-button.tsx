@@ -1,7 +1,7 @@
 "use client";
 
 import { reopenDraw } from "../data/actions";
-import SubmitButton from "@/components/submit-button";
+import HoldReopenButton from "./hold-reopen-button";
 
 export default function ReopenDrawButton({ drawId }: { drawId: string }) {
   return (
@@ -11,23 +11,9 @@ export default function ReopenDrawButton({ drawId }: { drawId: string }) {
         Volte à preparação com os mesmos participantes e regras. Os links anteriores deixarão de
         funcionar.
       </p>
-      <form
-        action={reopenDraw.bind(null, drawId)}
-        className="mt-4"
-        onSubmit={(event) => {
-          if (
-            !window.confirm("Reabrir o sorteio? Todos os links anteriores deixarão de funcionar.")
-          )
-            event.preventDefault();
-        }}
-      >
-        <SubmitButton
-          className="min-h-11 rounded-full border border-[#236a64] px-5 font-semibold text-[#236a64]"
-          loadingText="Reabrindo..."
-        >
-          Voltar à validação
-        </SubmitButton>
-      </form>
+      <div className="mt-4">
+        <HoldReopenButton action={reopenDraw.bind(null, drawId)} />
+      </div>
     </section>
   );
 }

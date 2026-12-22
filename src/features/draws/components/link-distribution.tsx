@@ -59,7 +59,7 @@ export default function LinkDistribution({
         className="mt-4 divide-y divide-[#e6dacc]"
       >
         {links.map((link) => (
-          <li key={link.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+          <li key={link.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3">
             <div className="min-w-0">
               <p className="break-words font-semibold">{link.name}</p>
               <p className="break-all text-sm text-[#42605b]">{link.url}</p>
@@ -67,7 +67,7 @@ export default function LinkDistribution({
             <button
               type="button"
               aria-label={`Copiar link de ${link.name}`}
-              className="distribution-action min-h-11 rounded-full border border-[#236a64] px-4 text-sm font-semibold text-[#236a64] hover:bg-[#d5e9dd]"
+              className="distribution-action min-h-11 min-w-28 whitespace-nowrap rounded-full border border-[#236a64] px-4 text-sm font-semibold text-[#236a64] hover:bg-[#d5e9dd]"
               onClick={() => copy(link.url, `link:${link.id}`)}
             >
               {copiedButton === `link:${link.id}` ? "✓ Copiado" : "Copiar link"}
