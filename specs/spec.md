@@ -60,6 +60,8 @@ O organizador não poderá consultar os resultados individuais pelo painel. Sua 
 ### RF-01 — Homepage
 O sistema deve apresentar uma página inicial pública com uma explicação breve do serviço e opções para criar um sorteio ou entrar na conta.
 
+O organizador conectado deve ser identificado na homepage e ter acesso ao menu de perfil, com opções para alterar o nome, acessar seus sorteios e sair.
+
 ### RF-02 — Cadastro e autenticação
 O sistema deve permitir cadastro, login e logout por meio do Supabase Auth. Somente usuários autenticados podem criar sorteios.
 

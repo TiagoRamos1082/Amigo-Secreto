@@ -1,5 +1,8 @@
 import GiftIllustration from "@/components/gift-illustration";
 import Link from "next/link";
+import { Suspense } from "react";
+import HomeNavigation from "@/features/profile/components/home-navigation";
+import { createClient } from "@/lib/supabase/server";
 
 const steps = [
   {
@@ -18,6 +21,28 @@ const steps = [
 
 export default function Home() {
   return (
+    <Suspense
+      fallback={
+        <main className="flex-1 bg-[#fff8ed] p-8 text-[#183c38]">Carregando início...</main>
+      }
+    >
+      <HomeContent />
+    </Suspense>
+  );
+}
+
+async function HomeContent() {
+  const client = await createClient();
+  const {
+    data: { user },
+  } = await client.auth.getUser();
+  const fullName = user?.user_metadata.full_name;
+  const name = user
+    ? typeof fullName === "string" && fullName.trim()
+      ? fullName.trim()
+      : "Meu perfil"
+    : null;
+  return (
     <main className="flex-1 bg-[#fff8ed] text-[#183c38]">
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 sm:px-8 sm:py-5">
         <Link href="/" className="flex items-center gap-2 text-xl font-bold tracking-tight">
@@ -29,20 +54,7 @@ export default function Home() {
           </span>
           Amigo Secreto
         </Link>
-        <nav aria-label="Navegação principal" className="flex items-center gap-3 sm:gap-5">
-          <Link
-            href="/login"
-            className="inline-flex min-h-11 items-center text-sm font-semibold hover:underline"
-          >
-            Entrar
-          </Link>
-          <Link
-            href="/cadastro"
-            className="inline-flex min-h-11 items-center rounded-full bg-[#236a64] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#19534f]"
-          >
-            Criar conta
-          </Link>
-        </nav>
+        <HomeNavigation name={name} />
       </header>
 
       <section className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-8 sm:gap-8 sm:px-8 sm:py-16 md:grid-cols-2">
@@ -58,7 +70,7 @@ export default function Home() {
             pessoa recebe seu próprio link para descobrir quem tirou.
           </p>
           <Link
-            href="/cadastro"
+            href={user ? "/dashboard" : "/cadastro"}
             className="mt-6 inline-flex min-h-11 items-center rounded-full sm:mt-8 bg-[#236a64] px-6 py-3.5 font-semibold text-white hover:bg-[#19534f]"
           >
             Começar um sorteio{" "}

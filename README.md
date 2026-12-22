@@ -5,6 +5,7 @@ Aplicação web para organizar sorteios de amigo secreto. O organizador cria um 
 ## Funcionalidades
 
 - Cadastro, login e saída com Supabase Auth.
+- Homepage com identificação da conta conectada e menu para alterar o nome ou acessar os sorteios.
 - Painel com sorteios em preparação e concluídos.
 - Edição de participantes e regras de proibição ou atribuição fixa.
 - Verificação das regras e execução do sorteio.
@@ -39,6 +40,7 @@ Aplique as migrações de `supabase/migrations` em ordem no projeto Supabase esc
 | --- | --- |
 | `/` | Página inicial |
 | `/cadastro` e `/login` | Acesso do organizador |
+| `/perfil` | Alteração do nome do organizador |
 | `/dashboard` | Lista e criação de sorteios |
 | `/sorteios/[id]` | Preparação e distribuição |
 | `/s/[token]` | Resultado individual |
