@@ -81,7 +81,7 @@ export default function HoldReopenButton({
           <span aria-hidden="true" className="delete-hold-progress absolute inset-0 bg-[#d5e9dd]" />
         )}
         <span className="relative">
-          {holding ? "Continue segurando" : "Segure para voltar à validação"}
+          Segure para voltar à validação
         </span>
       </button>
       <dialog
