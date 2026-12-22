@@ -3,7 +3,8 @@ import { randomUUID } from "node:crypto";
 import SubmitButton from "@/components/submit-button";
 import type { Metadata } from "next";
 import { signOut } from "@/features/auth/actions";
-import { createDraw } from "@/features/draws/data/actions";
+import { createDraw, deleteDraw } from "@/features/draws/data/actions";
+import DeleteDrawButton from "@/features/draws/components/delete-draw-button";
 import { drawClient } from "@/features/draws/data/draws";
 
 export const metadata: Metadata = { title: "Meus sorteios | Amigo Secreto" };
@@ -92,12 +93,15 @@ export default async function Dashboard({
                 </p>
                 <h2 className="mt-3 break-words text-xl font-bold">{draw.name}</h2>
                 <p className="mt-2">{counts.get(draw.id) ?? 0} participantes</p>
-                <Link
-                  href={`/sorteios/${draw.id}`}
-                  className="mt-3 inline-flex min-h-11 items-center font-semibold text-[#236a64] underline"
-                >
-                  Abrir sorteio
-                </Link>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <Link
+                    href={`/sorteios/${draw.id}`}
+                    className="inline-flex min-h-11 items-center font-semibold text-[#236a64] underline"
+                  >
+                    Abrir sorteio
+                  </Link>
+                  <DeleteDrawButton name={draw.name} action={deleteDraw.bind(null, draw.id)} />
+                </div>
               </li>
             ))}
           </ul>

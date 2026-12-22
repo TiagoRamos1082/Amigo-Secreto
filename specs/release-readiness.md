@@ -7,7 +7,7 @@ O código contém o fluxo de criação, preparação, conclusão e distribuiçã
 | Área | Estado |
 | --- | --- |
 | Contas | Cadastro, login e saída implementados |
-| Painel | Criação e listagem de sorteios implementadas |
+| Painel | Criação, listagem e exclusão de sorteios em preparação ou concluídos implementadas na aplicação |
 | Preparação | Participantes e restrições editáveis em rascunhos |
 | Conclusão | Fluxo implementado |
 | Resultados | Links individuais e cópia no painel implementados |
@@ -23,6 +23,10 @@ npm run build
 ```
 
 O comando `check` inclui formatação, lint, TypeScript e testes unitários. A prévia em `/preview/espaco-local` usa dados do navegador e serve para demonstração.
+
+Na validação local da exclusão, lint, TypeScript e testes unitários passaram. A verificação completa de formatação encontrou quatro arquivos de autenticação fora do padrão. O build com Turbopack foi impedido pela restrição do ambiente ao abrir uma porta. A tentativa com Webpack também falhou ao ler a configuração do TypeScript. A compilação de produção e a exclusão no Supabase precisam ser validadas em ambiente configurado.
+
+O painel agora oferece exclusão também para sorteios concluídos. A exclusão no banco ainda precisa ser validada no ambiente de destino. Alterações em migrações já aplicadas não são executadas novamente automaticamente.
 
 ## Publicação
 

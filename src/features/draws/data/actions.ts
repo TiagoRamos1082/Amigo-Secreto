@@ -53,6 +53,25 @@ export async function createDraw(form: FormData) {
   redirect(`/sorteios/${data.id}`);
 }
 
+export async function deleteDraw(id: string) {
+  const { client, draw } = await getDraw(id);
+  if (!draw) {
+    redirect("/dashboard?erro=Sorteio%20indispon%C3%ADvel.");
+  }
+  const { data, error } = await client
+    .from("draws")
+    .delete()
+    .eq("id", id)
+    .select("id")
+    .maybeSingle();
+  if (error || !data) {
+    redirect("/dashboard?erro=N%C3%A3o%20foi%20poss%C3%ADvel%20excluir%20o%20sorteio.");
+  }
+  revalidatePath("/dashboard");
+  revalidatePath(`/sorteios/${id}`);
+  redirect("/dashboard");
+}
+
 export async function renameDraw(id: string, form: FormData) {
   const client = await draftClient(id);
   const name = value(form, "name");

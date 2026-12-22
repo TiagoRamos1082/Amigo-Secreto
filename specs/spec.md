@@ -71,6 +71,8 @@ O login deve oferecer uma opção para solicitar recuperação por e-mail e conc
 ### RF-03 — Criar sorteio
 O organizador deve informar o nome do sorteio. O sorteio deve pertencer ao usuário autenticado que o criou.
 
+O organizador pode excluir seus sorteios em preparação ou concluídos pelo painel. A ação exige pressionar o botão por 900 ms e confirmar a exclusão permanente em uma caixa de diálogo. Os links individuais de sorteios excluídos deixam de funcionar.
+
 ### RF-04 — Gerenciar participantes
 O organizador deve poder adicionar, editar e remover participantes enquanto o sorteio não tiver sido realizado. Cada participante deve possuir um nome não vazio. Um mesmo sorteio não pode conter menos de 2 nem mais de 32 participantes no momento da realização.
 
@@ -206,5 +208,5 @@ A aplicação deve poder ser implantada na Vercel e utilizar Supabase como servi
 
 - A primeira versão utilizará autenticação por e-mail e senha via Supabase Auth, salvo decisão posterior.
 - Não haverá envio automático dos links; a distribuição será manual pelo organizador.
-- A política de retenção e exclusão de sorteios deverá ser definida antes da publicação, especialmente para sorteios concluídos.
+- A exclusão pelo organizador é permanente e também se aplica a sorteios concluídos.
 - A interface e o nome definitivo do produto ainda podem ser definidos durante o planejamento visual.

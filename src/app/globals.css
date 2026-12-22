@@ -77,3 +77,24 @@ body {
     width: 100%;
   }
 }
+
+@keyframes delete-hold-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.delete-hold-progress {
+  transform-origin: left;
+  animation: delete-hold-fill 900ms linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .delete-hold-progress {
+    animation: none;
+    opacity: 0.5;
+  }
+}

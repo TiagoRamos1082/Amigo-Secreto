@@ -2,11 +2,39 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   createLocalDraw,
+  deleteLocalDraw,
   emptyWorkspace,
   localDrawHref,
   parseWorkspace,
   updateLocalDraw,
 } from "../../src/features/draws/domain/local-workspace";
+
+test("exclui somente o sorteio local selecionado, inclusive quando concluído", () => {
+  const first = createLocalDraw(emptyWorkspace, "one", "Família");
+  assert.ok(first);
+  const workspace = createLocalDraw(first, "two", "Amigos");
+  assert.ok(workspace);
+  const result = deleteLocalDraw(workspace, "one");
+  assert.ok(result);
+  assert.deepEqual(
+    result.draws.map((draw) => draw.id),
+    ["two"],
+  );
+  assert.equal(workspace.draws.length, 2);
+  assert.equal(deleteLocalDraw(workspace, "missing"), null);
+  const completed = updateLocalDraw(workspace, "one", {
+    ...workspace.draws[0].draft,
+    status: "completed",
+  });
+  assert.ok(completed);
+  const remaining = deleteLocalDraw(completed, "one");
+  assert.ok(remaining);
+  assert.deepEqual(
+    remaining.draws.map((draw) => draw.id),
+    ["two"],
+  );
+  assert.equal(completed.draws.length, 2);
+});
 
 test("cria e recupera sorteios locais", () => {
   const created = createLocalDraw(emptyWorkspace, "draw-1", " Família ");

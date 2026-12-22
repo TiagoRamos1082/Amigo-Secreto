@@ -39,6 +39,12 @@ export function updateLocalDraw(
   };
 }
 
+export function deleteLocalDraw(workspace: LocalWorkspace, id: string): LocalWorkspace | null {
+  const draw = workspace.draws.find((item) => item.id === id);
+  if (!draw) return null;
+  return { ...workspace, draws: workspace.draws.filter((item) => item.id !== id) };
+}
+
 /** Rejects incomplete or incompatible saved data instead of overwriting it. */
 export function parseWorkspace(raw: string | null): LocalWorkspace | null {
   if (raw === null) return emptyWorkspace;
