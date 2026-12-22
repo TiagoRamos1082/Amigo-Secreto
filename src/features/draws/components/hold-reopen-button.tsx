@@ -78,7 +78,7 @@ export default function HoldReopenButton({
         onContextMenu={(event) => event.preventDefault()}
       >
         {holding && (
-          <span aria-hidden="true" className="delete-hold-progress absolute inset-0 bg-[#d5e9dd]" />
+          <span aria-hidden="true" className="delete-hold-progress absolute inset-0 bg-[#a8d5c5]" />
         )}
         <span className="relative">
           Segure para voltar à validação
