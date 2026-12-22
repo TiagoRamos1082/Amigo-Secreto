@@ -28,13 +28,12 @@ WITH CHECK (
     owner_id = (SELECT auth.uid())
 );
 
-CREATE POLICY "Owners can delete their draft draws"
+CREATE POLICY "Owners can delete their draws"
 ON public.draws
 FOR DELETE
 TO authenticated
 USING (
     owner_id = (SELECT auth.uid())
-    AND status = 'draft'
 );
 
 -- Participantes: acesso somente aos sorteios do proprietário
