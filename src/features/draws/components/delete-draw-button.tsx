@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import SubmitButton from "@/components/submit-button";
 
 type Props = {
   name: string;
@@ -133,12 +134,12 @@ export default function DeleteDrawButton({ name, action, onDelete }: Props) {
           </button>
           {action ? (
             <form action={action}>
-              <button
-                type="submit"
+              <SubmitButton
+                loadingText="Excluindo..."
                 className="min-h-11 rounded-full bg-[#943f32] px-5 font-semibold text-white"
               >
                 Sim, excluir
-              </button>
+              </SubmitButton>
             </form>
           ) : (
             <button

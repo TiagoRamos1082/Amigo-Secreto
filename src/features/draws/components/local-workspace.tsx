@@ -11,6 +11,7 @@ import {
 } from "./use-local-workspace";
 import { createLocalDraw, deleteLocalDraw, localDrawHref } from "../domain/local-workspace";
 import DeleteDrawButton from "./delete-draw-button";
+import OpenDrawLink from "./open-draw-link";
 
 export default function LocalWorkspace() {
   const workspace = useLocalWorkspace();
@@ -102,12 +103,7 @@ export default function LocalWorkspace() {
                   {draw.draft.participants.length} participantes
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <Link
-                    href={localDrawHref(draw.id)}
-                    className="inline-flex min-h-11 items-center font-semibold text-[#236a64] hover:underline"
-                  >
-                    Abrir sorteio
-                  </Link>
+                  <OpenDrawLink href={localDrawHref(draw.id)} />
                   <DeleteDrawButton
                     name={draw.draft.name}
                     onDelete={() => {

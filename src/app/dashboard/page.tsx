@@ -1,6 +1,7 @@
-import Link from "next/link";
 import { randomUUID } from "node:crypto";
 import SubmitButton from "@/components/submit-button";
+import HomeLogoLink from "@/components/home-logo-link";
+import OpenDrawLink from "@/features/draws/components/open-draw-link";
 import type { Metadata } from "next";
 import { signOut } from "@/features/auth/actions";
 import { createDraw, deleteDraw } from "@/features/draws/data/actions";
@@ -34,9 +35,7 @@ export default async function Dashboard({
     <main className="flex-1 bg-[#fff8ed] text-[#183c38]">
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e6dacc] pb-5">
-          <Link href="/" className="text-xl font-bold">
-            ✦ Amigo Secreto
-          </Link>
+          <HomeLogoLink />
           <form action={signOut}>
             <SubmitButton
               loadingText="Saindo..."
@@ -94,12 +93,7 @@ export default async function Dashboard({
                 <h2 className="mt-3 break-words text-xl font-bold">{draw.name}</h2>
                 <p className="mt-2">{counts.get(draw.id) ?? 0} participantes</p>
                 <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <Link
-                    href={`/sorteios/${draw.id}`}
-                    className="inline-flex min-h-11 items-center font-semibold text-[#236a64] underline"
-                  >
-                    Abrir sorteio
-                  </Link>
+                  <OpenDrawLink href={`/sorteios/${draw.id}`} />
                   <DeleteDrawButton name={draw.name} action={deleteDraw.bind(null, draw.id)} />
                 </div>
               </li>
