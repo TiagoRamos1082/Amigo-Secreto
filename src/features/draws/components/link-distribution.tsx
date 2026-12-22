@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { formatDemoLinks, type DemoLink } from "../domain/demo-links";
 
 export default function LinkDistribution({
@@ -12,12 +12,24 @@ export default function LinkDistribution({
 }) {
   const [feedback, setFeedback] = useState("");
   const [manualCopy, setManualCopy] = useState("");
+  const [copiedButton, setCopiedButton] = useState<string | null>(null);
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  async function copy(text: string) {
+  useEffect(() => {
+    return () => {
+      if (resetTimer.current) clearTimeout(resetTimer.current);
+    };
+  }, []);
+
+  async function copy(text: string, button: string) {
+    if (resetTimer.current) clearTimeout(resetTimer.current);
+    setCopiedButton(null);
     try {
       await navigator.clipboard.writeText(text);
       setManualCopy("");
+      setCopiedButton(button);
       setFeedback("Copiado para a área de transferência.");
+      resetTimer.current = setTimeout(() => setCopiedButton(null), 1800);
     } catch {
       setManualCopy(text);
       setFeedback("Selecione e copie o texto abaixo.");
@@ -36,10 +48,10 @@ export default function LinkDistribution({
         </div>
         <button
           type="button"
-          className="min-h-11 rounded-full bg-[#236a64] px-5 font-semibold text-white hover:bg-[#19534f]"
-          onClick={() => copy(formatDemoLinks(links))}
+          className="distribution-action min-h-11 rounded-full bg-[#236a64] px-5 font-semibold text-white hover:bg-[#19534f]"
+          onClick={() => copy(formatDemoLinks(links), "all")}
         >
-          Copiar todos
+          {copiedButton === "all" ? "✓ Copiado" : "Copiar todos"}
         </button>
       </div>
       <ul
@@ -55,10 +67,10 @@ export default function LinkDistribution({
             <button
               type="button"
               aria-label={`Copiar link de ${link.name}`}
-              className="min-h-11 rounded-full border border-[#236a64] px-4 text-sm font-semibold text-[#236a64] hover:bg-[#d5e9dd]"
-              onClick={() => copy(link.url)}
+              className="distribution-action min-h-11 rounded-full border border-[#236a64] px-4 text-sm font-semibold text-[#236a64] hover:bg-[#d5e9dd]"
+              onClick={() => copy(link.url, `link:${link.id}`)}
             >
-              Copiar link
+              {copiedButton === `link:${link.id}` ? "✓ Copiado" : "Copiar link"}
             </button>
           </li>
         ))}

@@ -25,6 +25,33 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.distribution-action {
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 120ms ease;
+}
+
+.distribution-action:focus-visible {
+  outline: 2px solid #236a64;
+  outline-offset: 3px;
+}
+
+.distribution-action:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .distribution-action {
+    transition: none;
+  }
+
+  .distribution-action:active {
+    transform: none;
+  }
+}
+
 .loading-page {
   background:
     radial-gradient(ellipse at 12% 15%, #fce0d3 0%, transparent 32%),

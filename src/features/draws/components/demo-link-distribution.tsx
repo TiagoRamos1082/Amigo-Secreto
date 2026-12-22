@@ -15,7 +15,7 @@ export default function DemoLinkDistribution({
       <LinkDistribution links={makeDemoLinks(participants)} demo />
       <Link
         href="/preview/resultado"
-        className="mt-3 inline-flex min-h-11 items-center font-semibold text-[#236a64] underline"
+        className="distribution-action mt-3 inline-flex min-h-11 items-center rounded-lg px-2 font-semibold text-[#236a64] underline hover:bg-[#d5e9dd]"
       >
         Ver exemplo da tela do participante
       </Link>
