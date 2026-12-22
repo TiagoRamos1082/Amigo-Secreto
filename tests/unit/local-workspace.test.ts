@@ -6,6 +6,7 @@ import {
   emptyWorkspace,
   localDrawHref,
   parseWorkspace,
+  reopenLocalDraw,
   updateLocalDraw,
 } from "../../src/features/draws/domain/local-workspace";
 
@@ -79,4 +80,24 @@ test("evita sobrescrever alterações locais mais recentes", () => {
 
 test("gera endereço de edição com identificador codificado", () => {
   assert.equal(localDrawHref("abc & def"), "/preview/espaco-local/editar?id=abc%20%26%20def");
+});
+
+test("reabre somente o sorteio concluído preservando participantes e regras", () => {
+  const created = createLocalDraw(emptyWorkspace, "one", "Família");
+  assert.ok(created);
+  const draft = {
+    ...created.draws[0].draft,
+    participants: [
+      { id: "a", name: "Ana" },
+      { id: "b", name: "Bia" },
+    ],
+    restrictions: [{ type: "fixed" as const, participantId: "a", targetId: "b" }],
+  };
+  const completed = updateLocalDraw(created, "one", { ...draft, status: "completed" });
+  assert.ok(completed);
+  const reopened = reopenLocalDraw(completed, "one", completed.draws[0].draft);
+  assert.ok(reopened);
+  assert.deepEqual(reopened.draws[0].draft, draft);
+  assert.equal(reopenLocalDraw(reopened, "one", draft), null);
+  assert.equal(reopenLocalDraw(completed, "one", draft), null);
 });

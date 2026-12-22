@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import SubmitButton from "@/components/submit-button";
 import LinkDistribution from "./link-distribution";
+import ReopenDrawButton from "./reopen-draw-button";
 import { completeDraw } from "../data/complete-draw";
 import type { CompletionState } from "../domain/completion-state";
 
@@ -18,8 +19,8 @@ export default function CompleteDrawForm({ drawId }: { drawId: string }) {
     <section className="rounded-3xl border border-[#e6dacc] bg-white/70 p-5">
       <h2 className="text-xl font-bold">Concluir sorteio</h2>
       <p className="mt-2 text-sm text-[#42605b]">
-        A distribuição será definitiva. Depois de concluído, os participantes e as regras não
-        poderão ser alterados.
+        Depois de concluir, você pode distribuir os links ou reabrir o sorteio para revisar as
+        regras e gerar novos links.
       </p>
 
       {!state.links.length && (
@@ -46,6 +47,7 @@ export default function CompleteDrawForm({ drawId }: { drawId: string }) {
       )}
 
       {state.links.length > 0 && <LinkDistribution links={state.links} />}
+      {state.links.length > 0 && <ReopenDrawButton drawId={drawId} />}
     </section>
   );
 }

@@ -72,6 +72,16 @@ export async function deleteDraw(id: string) {
   redirect("/dashboard");
 }
 
+export async function reopenDraw(id: string) {
+  const { client, draw } = await getDraw(id);
+  if (!draw || draw.status !== "completed") drawError(id, "Sorteio indisponível para reabertura.");
+  const { error } = await client.rpc("reopen_draw", { p_draw_id: id });
+  if (error) drawError(id, "Não foi possível reabrir o sorteio.");
+  revalidatePath("/dashboard");
+  revalidatePath(`/sorteios/${id}`);
+  redirect(`/sorteios/${id}#verificacao`);
+}
+
 export async function renameDraw(id: string, form: FormData) {
   const client = await draftClient(id);
   const name = value(form, "name");

@@ -29,7 +29,6 @@ O organizador não poderá consultar os resultados individuais pelo painel. Sua 
 - Chat entre participantes.
 - Sorteios com mais de 32 participantes.
 - Recuperação de links individuais perdidos pelo participante.
-- Reabrir ou refazer um sorteio já concluído.
 - Aplicativo mobile nativo.
 
 ## 4. Perfis e permissões
@@ -115,8 +114,8 @@ O sistema deve deixar claro ao organizador que cada link deve ser entregue somen
 ### RF-10 — Painel de sorteios
 O organizador deve visualizar os sorteios que criou e seu estado, distinguindo pelo menos sorteios em preparação e sorteios concluídos.
 
-### RF-11 — Imutabilidade após o sorteio
-Depois que o sorteio for concluído, o sistema não deve permitir alterar participantes, restrições ou resultados daquele sorteio na primeira versão.
+### RF-11 — Reabrir sorteio
+O organizador pode voltar à preparação de um sorteio concluído após confirmar a reabertura. O sistema preserva participantes e restrições, descarta a distribuição anterior e invalida os links antigos. A nova conclusão gera novos links.
 
 ## 6. Requisitos não funcionais
 
@@ -150,7 +149,7 @@ A aplicação deve poder ser implantada na Vercel e utilizar Supabase como servi
 - RN-REG-05: cada participante deve aparecer exatamente uma vez como destinatário.
 - RN-REG-06: atribuições fixas e proibições devem ser consideradas simultaneamente.
 - RN-REG-07: conflitos ou impossibilidade de solução devem impedir a conclusão do sorteio.
-- RN-REG-08: um sorteio concluído não pode ser editado na primeira versão.
+- RN-REG-08: um sorteio concluído só pode ser editado após reabertura.
 - RN-REG-09: o organizador não pode visualizar os resultados individuais.
 - RN-REG-10: um ID aleatório individual dá acesso somente ao resultado associado a ele.
 
@@ -202,7 +201,7 @@ A aplicação deve poder ser implantada na Vercel e utilizar Supabase como servi
 - [ ] Um link inválido não revela informações do sorteio.
 - [ ] O organizador consegue copiar um link ou todos os links.
 - [ ] O organizador não consegue visualizar os resultados pelo painel.
-- [ ] Um sorteio concluído não pode ser alterado.
+- [ ] Um sorteio concluído pode ser reaberto, invalidando os links anteriores e preservando participantes e regras.
 
 ## 10. Premissas e decisões em aberto
 

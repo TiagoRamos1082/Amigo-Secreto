@@ -45,6 +45,26 @@ export function deleteLocalDraw(workspace: LocalWorkspace, id: string): LocalWor
   return { ...workspace, draws: workspace.draws.filter((item) => item.id !== id) };
 }
 
+export function reopenLocalDraw(
+  workspace: LocalWorkspace,
+  id: string,
+  expected: DrawDraft,
+): LocalWorkspace | null {
+  const current = workspace.draws.find((draw) => draw.id === id);
+  if (
+    !current ||
+    current.draft.status !== "completed" ||
+    JSON.stringify(current.draft) !== JSON.stringify(expected)
+  )
+    return null;
+  return {
+    ...workspace,
+    draws: workspace.draws.map((draw) =>
+      draw.id === id ? { ...draw, draft: { ...draw.draft, status: "draft" } } : draw,
+    ),
+  };
+}
+
 /** Rejects incomplete or incompatible saved data instead of overwriting it. */
 export function parseWorkspace(raw: string | null): LocalWorkspace | null {
   if (raw === null) return emptyWorkspace;

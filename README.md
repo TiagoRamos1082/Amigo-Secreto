@@ -10,10 +10,11 @@ Aplicação web para organizar sorteios de amigo secreto. O organizador cria um 
 - Exclusão de sorteios em preparação ou concluídos com botão de pressionamento prolongado e confirmação.
 - Edição de participantes e regras de proibição ou atribuição fixa.
 - Verificação das regras e execução do sorteio.
+- Reabertura de sorteios concluídos para revisar e sortear novamente no mesmo evento.
 - Cópia de links individuais ou de todos os links para distribuição manual.
 - Página individual de resultado e interface responsiva.
 
-Os sorteios aceitam de 2 a 32 participantes. Nomes repetidos são permitidos. Após a conclusão, o sorteio fica disponível para consulta e não pode ser editado pelo painel.
+Os sorteios aceitam de 2 a 32 participantes. Nomes repetidos são permitidos. Após a conclusão, use **Voltar à validação** para reabrir o mesmo sorteio. Os participantes e as regras são preservados, e os links anteriores deixam de funcionar. Ao concluir novamente, novos links são gerados.
 
 ## Requisitos
 

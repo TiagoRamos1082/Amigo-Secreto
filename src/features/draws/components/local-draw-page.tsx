@@ -9,7 +9,7 @@ import {
   useLocalWorkspace,
   useWorkspaceReady,
 } from "./use-local-workspace";
-import { updateLocalDraw } from "../domain/local-workspace";
+import { reopenLocalDraw, updateLocalDraw } from "../domain/local-workspace";
 
 const listHref = "/preview/espaco-local";
 
@@ -44,6 +44,11 @@ export default function LocalDrawPage() {
           key={draw.id}
           startingDraft={draw.draft}
           onBack={() => router.push(listHref)}
+          onReopen={(previous) => {
+            const current = readWorkspace();
+            const next = current && reopenLocalDraw(current, draw.id, previous);
+            return !!next && saveWorkspace(next);
+          }}
           onDraftChange={(draft, previous) => {
             const current = readWorkspace();
             const next = current && updateLocalDraw(current, draw.id, draft, previous);

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getDraw } from "@/features/draws/data/draws";
 import CompleteDrawForm from "@/features/draws/components/complete-draw-form";
 import LinkDistribution from "@/features/draws/components/link-distribution";
+import ReopenDrawButton from "@/features/draws/components/reopen-draw-button";
 import { getRecoverableDrawLinks } from "@/features/draws/data/recoverable-links";
 import {
   renameDraw,
@@ -204,6 +205,7 @@ export default async function DrawPage({
         )}
         {editable && participants.length >= 2 && <CompleteDrawForm drawId={id} />}
         {!editable && <LinkDistribution links={completedLinks} />}
+        {!editable && <ReopenDrawButton drawId={id} />}
       </div>
     </main>
   );

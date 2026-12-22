@@ -28,10 +28,12 @@ export default function DraftEditor({
   startingDraft = initialDraft,
   onDraftChange,
   onBack,
+  onReopen,
 }: {
   startingDraft?: DrawDraft;
   onDraftChange?: (draft: DrawDraft, previous: DrawDraft) => boolean;
   onBack?: () => void;
+  onReopen?: (previous: DrawDraft) => boolean;
 }) {
   const [draft, setDraft] = useState<DrawDraft>(startingDraft);
   const [drawName, setDrawName] = useState(startingDraft.name);
@@ -100,6 +102,21 @@ export default function DraftEditor({
     setCheck(null);
   }
 
+  function reopenPreview() {
+    if (!window.confirm("Voltar à preparação com os mesmos participantes e regras?")) return;
+    const next: DrawDraft = { ...draft, status: "draft" };
+    if (onReopen && !onReopen(draft)) {
+      setNotice({ text: "Não foi possível reabrir. Abra o sorteio novamente.", error: true });
+      return;
+    }
+    setDraft(next);
+    setCheck(null);
+    setNotice({
+      text: "Sorteio reaberto. Verifique as regras para sortear novamente.",
+      error: false,
+    });
+  }
+
   if (draft.status === "completed") {
     return (
       <section className="rounded-3xl border border-[#e6dacc] bg-white/70 p-5 sm:p-6">
@@ -114,6 +131,10 @@ export default function DraftEditor({
           Simulação concluída. Os links abaixo são demonstrativos.
         </p>
         <DemoLinkDistribution participants={draft.participants} />
+        <button type="button" className={`${primaryClass} mt-5`} onClick={reopenPreview}>
+          Voltar à validação
+        </button>{" "}
+        {notice && <p role="alert">{notice.text}</p>}
         <button type="button" className={`${primaryClass} mt-5`} onClick={restartPreview}>
           {onBack ? "Voltar aos sorteios" : "Reiniciar prévia"}
         </button>

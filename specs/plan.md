@@ -259,7 +259,7 @@ As rotas são uma proposta inicial e podem ser consolidadas durante a implementa
 - Participante não acessa o resultado de outro token.
 - Token inválido não revela informações.
 - Banco contém hash, não token original.
-- Sorteio concluído não pode ser alterado.
+- Sorteio concluído deve ser reaberto antes de alterações. A reabertura descarta a distribuição e os links anteriores em uma transação.
 - Falha na persistência não deixa sorteio parcialmente concluído.
 
 ### Testes de fluxo
